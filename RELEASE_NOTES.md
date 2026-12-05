@@ -1,4 +1,6 @@
-# 未发布（main 分支）
+# 1.3.0
+
+在 1.2.0 上加了每日提醒的接入，并按一次模拟带学的独立评审修订了规则。资料库格式没有变；支持从 1.2.0 和 Beta 1–11 显式复制升级，旧安装和旧库保留。
 
 - 新增每日提醒的接入：提醒规则 `references/proactive-reminders.md`，可直接贴的任务说明和四家常驻 agent（Claude Duet、OpenAI Dots、Meta Muse、Grok Bot）的接入说明在 `integrations/`。四份接入说明按公开资料写成，没有在这些产品里实际跑过。
 - 新增只读简报：Core 命令 `brief`（`launch.py brief`），和读学习状态文件的 `scripts/eju_today.py`。都不记录作答、曝光或提醒。

@@ -1,4 +1,4 @@
-# EJU 学习教练 1.2.0 安装（Core 模式）
+# EJU 学习教练 1.3.0 安装（Core 模式）
 
 只用聊天模式不需要安装，见 [README](README.md)。下面是本地 Core 的安装。
 
@@ -19,16 +19,16 @@ python3 install.py --wheelhouse "/absolute/path/to/wheels"
 
 离线模式使用 `--no-index`。如果发行包缺少完整带哈希的锁文件，安装前即失败。Mac Docling 仅在另行安装完毕、模型齐全且明确通过 configure_workspace.py 的 `--docling` 开启时可用；本安装不配置它。Windows 核心无需 OCR。
 
-默认分别创建用户目录下 `EJU-Study-Coach/app-1.2.0`、`EJU-Study-Coach/private-vault`、`EJU-Study-Coach/学习项目`。也可分别传入 `--app`、`--vault`、`--workspace`；三个目标必须全新、互不嵌套，位于发行源目录之外，路径不能经过符号链接或 junction。可以包含空格、中文及一般 shell 特殊字符；换行/NUL 路径不支持。安装程序绝不接管已有目标。Windows 权限继承当前用户目录的 ACL；不会修改系统 ACL，请勿选择共享目录。
+默认分别创建用户目录下 `EJU-Study-Coach/app-1.3.0`、`EJU-Study-Coach/private-vault`、`EJU-Study-Coach/学习项目`。也可分别传入 `--app`、`--vault`、`--workspace`；三个目标必须全新、互不嵌套，位于发行源目录之外，路径不能经过符号链接或 junction。可以包含空格、中文及一般 shell 特殊字符；换行/NUL 路径不支持。安装程序绝不接管已有目标。Windows 权限继承当前用户目录的 ACL；不会修改系统 ACL，请勿选择共享目录。
 
 安装成功后，用你的 AI 工具将输出的学习项目目录作为项目打开，按它的正常流程加载项目 MCP 配置并开始新聊天，说“开始学习”。学习项目同时带有 Codex（`.codex/config.toml`、`.agents/skills`）和 Claude Code（`.mcp.json`、`.claude/skills`）两种配置。工作台可由 app 或学习项目中的“打开工作台.command”/“打开工作台.cmd”启动。Windows 学习项目启动器需要 `py`；app 启动器直接调用其私有 `.venv/Scripts/python.exe`。保持终端运行并打开显示的本机链接。配置生成成功不等于 AI 工具的会话已连接。
 
 检查安装与资料库：
 
 ```sh
-python3 "/path/to/app-1.2.0/launch.py" doctor
-python3 "/path/to/app-1.2.0/launch.py" status
-python3 "/path/to/app-1.2.0/launch.py" backup "/path/to/new-backup"
+python3 "/path/to/app-1.3.0/launch.py" doctor
+python3 "/path/to/app-1.3.0/launch.py" status
+python3 "/path/to/app-1.3.0/launch.py" backup "/path/to/new-backup"
 # Windows 可将 python3 换成 py -3。
 ```
 

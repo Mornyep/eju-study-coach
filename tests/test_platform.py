@@ -77,7 +77,7 @@ class PlatformTests(unittest.TestCase):
             (source/'requirements-lock.txt').write_text('x==1 --hash=sha256:abcd')
             old_app=base/'old-app';old_app.mkdir();old_vault=base/'old-vault';old_vault.mkdir()
             (old_vault/'learning.sqlite').write_bytes(b'preserved synthetic vault')
-            for version in ('1.0.0b1','1.0.0b2','1.0.0b3','1.0.0b4','1.0.0b5','1.0.0b6','1.0.0b7','1.0.0b8','1.0.0b9','1.0.0b10','1.0.0b11','1.0.0b12','unknown'):
+            for version in ('1.0.0b1','1.0.0b2','1.0.0b3','1.0.0b4','1.0.0b5','1.0.0b6','1.0.0b7','1.0.0b8','1.0.0b9','1.0.0b10','1.0.0b11','1.2.0','1.0.0b12','unknown'):
                 with self.subTest(version=version):
                     state={'stage':'complete','version':version,'app':str(old_app),'vault':str(old_vault),'workspace':str(base/'old-workspace')}
                     (old_app/'installation.json').write_text(json.dumps(state))

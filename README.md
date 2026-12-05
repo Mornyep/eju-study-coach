@@ -31,7 +31,7 @@ EJU 学习教练是给日本留学試験（EJU）考生用的一个 agent skill�
 <details open>
 <summary><b>聊天模式</b>（推荐先试，不用安装）</summary>
 
-1. 到[发布页](https://github.com/Mornyep/eju-study-coach/releases/latest)下载 `eju-study-coach-skill-1.2.0.zip`。
+1. 到[发布页](https://github.com/Mornyep/eju-study-coach/releases/latest)下载 `eju-study-coach-skill-1.3.0.zip`。
 2. 加载到你的 AI 工具里：
    - 能读本地 skill 的工具：解压到它的 skills 目录；
    - 网页或手机应用：在 skill 设置里上传这个压缩包；
@@ -47,7 +47,7 @@ EJU 学习教练是给日本留学試験（EJU）考生用的一个 agent skill�
 
 需要 Python 3.12、3.13 或 3.14，以及能加载项目 MCP 配置的 AI 工具。不需要管理员权限。
 
-1. 到[发布页](https://github.com/Mornyep/eju-study-coach/releases/latest)下载 `eju-study-coach-1.2.0.zip`，解压到普通本地目录。
+1. 到[发布页](https://github.com/Mornyep/eju-study-coach/releases/latest)下载 `eju-study-coach-1.3.0.zip`，解压到普通本地目录。
 2. 双击「安装」进入向导，或用命令：
 
    ```sh
@@ -163,7 +163,7 @@ python3 launch.py restore-encrypted "/备份文件.ejubak" "/新的恢复目录"
 
 完整备份先通过 AES-256-GCM 认证后才解包，口令至少 12 个字符。软件不保存口令，遗失后无法恢复。备份内容上限 128 MiB；工作中的学习库和普通备份仍未加密。具体格式和临时文件边界见 [安全说明](SECURITY.md)。
 
-Beta 1–11 的显式复制升级、安装中断重试和恢复步骤见 [安装指南](INSTALL.md)。升级不覆盖旧库；新旧库后续写入不会自动合并。
+1.2.0 和 Beta 1–11 的显式复制升级、安装中断重试和恢复步骤见 [安装指南](INSTALL.md)。升级不覆盖旧库；新旧库后续写入不会自动合并。
 
 ## 日语与综合的答后练习
 

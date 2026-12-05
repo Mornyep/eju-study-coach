@@ -13,7 +13,7 @@ import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 
 
 def runtime_python(root, platform=None):
@@ -134,7 +134,7 @@ def install(app, vault, workspace, *, allow_network=False, wheelhouse=None, resu
     old_vault=None;old_workspace=None
     if upgrade_from:
         old_app=checked_path(upgrade_from);old=state_read(old_app)
-        if old.get('stage')!='complete' or old.get('version') not in ('1.0.0b1','1.0.0b2','1.0.0b3','1.0.0b4','1.0.0b5','1.0.0b6','1.0.0b7','1.0.0b8','1.0.0b9','1.0.0b10','1.0.0b11') or old.get('app')!=str(old_app):
+        if old.get('stage')!='complete' or old.get('version') not in ('1.0.0b1','1.0.0b2','1.0.0b3','1.0.0b4','1.0.0b5','1.0.0b6','1.0.0b7','1.0.0b8','1.0.0b9','1.0.0b10','1.0.0b11','1.2.0') or old.get('app')!=str(old_app):
             raise ValueError('Upgrade source must be a completed Beta installation.')
         old_vault=checked_path(old['vault']);old_workspace=checked_path(old['workspace'])
         if not (old_vault/'learning.sqlite').is_file():raise ValueError('Upgrade source vault is missing.')
@@ -204,11 +204,11 @@ def install(app, vault, workspace, *, allow_network=False, wheelhouse=None, resu
 def wizard():
     if not sys.stdin.isatty():raise ValueError('The setup wizard requires a local interactive terminal.')
     base=Path.home()/'EJU-Study-Coach'
-    print('EJU 学习教练 1.2.0 · 本机安装向导\n需要 Python 3.12–3.14。不会下载 OCR 模型。')
+    print('EJU 学习教练 1.3.0 · 本机安装向导\n需要 Python 3.12–3.14。不会下载 OCR 模型。')
     mode=input('安装方式：1 新安装；2 重试中断的安装；3 从已完成的 Beta 安装复制升级 [1]：').strip() or '1'
     if mode not in ('1','2','3'):raise ValueError('请选择 1、2 或 3。')
     def path(prompt,default):return Path(input(prompt+' ['+str(default)+']：').strip() or default).expanduser().absolute()
-    app=path('新程序目录' if mode!='2' else '上次安装的程序目录',base/'app-1.2.0')
+    app=path('新程序目录' if mode!='2' else '上次安装的程序目录',base/'app-1.3.0')
     if mode=='2':
         prior=state_read(checked_path(app));vault=Path(prior['vault']);workspace=Path(prior['workspace']);upgrade=prior.get('upgrade_from')
     else:
@@ -232,7 +232,7 @@ def wizard():
 def main(argv=None):
     base = Path.home() / 'EJU-Study-Coach'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--app', type=Path, default=base / 'app-1.2.0')
+    parser.add_argument('--app', type=Path, default=base / 'app-1.3.0')
     parser.add_argument('--vault', type=Path, default=base / 'private-vault')
     parser.add_argument('--workspace', type=Path, default=base / '学习项目')
     parser.add_argument('--allow-network', action='store_true', help='Authorize downloading hash-locked dependencies from PyPI only; no OCR/models.')

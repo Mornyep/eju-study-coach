@@ -59,7 +59,7 @@ else:
                 async with ClientSession(read, write, read_timeout_seconds=15) as session:
                     initialized = await session.initialize()
                     self.assertEqual(initialized.server_info.name, "eju-learning-core")
-                    self.assertEqual(initialized.server_info.version, "1.2.0")
+                    self.assertEqual(initialized.server_info.version, "1.3.0")
                     yield session
 
     def start_http(self):

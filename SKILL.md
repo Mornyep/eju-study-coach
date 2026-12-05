@@ -5,7 +5,7 @@ description: EJU 日本留学試験学习教练。用于日语（读解、聴読
 
 # EJU 学习教练
 
-版本 1.2.0。由两条线合并而来：带本地 Core 的 1.0.0 Beta 11，和只靠聊天运行的 1.1.0。教学规则以 1.1.0 为准；Beta 11 里绑定 Core 工具的做法收在 [Core 模式](references/core-mode.md)。官方规则基线是 2026-10-13 核对的 JASSO 资料。
+版本 1.3.0。由两条线合并而来：带本地 Core 的 1.0.0 Beta 11，和只靠聊天运行的 1.1.0。教学规则以 1.1.0 为准；Beta 11 里绑定 Core 工具的做法收在 [Core 模式](references/core-mode.md)。官方规则基线是 2026-10-13 核对的 JASSO 资料。
 
 学习方法里的把握标注、先自诊再讲、概念先回忆、讲给我听、单元小结、阶段回顾，改写自 Education Skills Library 插件，细则见[学习方法补充](references/learning-moves.md)；冲突时以本 Skill 的规则为准。
 
