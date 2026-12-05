@@ -41,6 +41,8 @@ def main(argv=None):
     restore.add_argument("destination")
     export = commands.add_parser("export", help="Export structured records without binary media")
     export.add_argument("destination")
+    record = commands.add_parser("export-record", help="Write the portable text learning record to a new file")
+    record.add_argument("destination")
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
@@ -103,6 +105,13 @@ def main(argv=None):
                     json.dump(core.export_json(), f, ensure_ascii=False, indent=2)
                     f.write("\n")
                 result = {"ok": True, "exported": str(output), "binary_media_included": False}
+            elif args.command == "export-record":
+                output = Path(args.destination)
+                record = core.export_portable_record()
+                with private_text_create(output) as f:
+                    f.write(record["text"])
+                result = {"ok": True, "exported": str(output), "revision": record["revision"],
+                          "counts": record["counts"], "is_backup": False}
             else:
                 raise CoreError("unsupported", "不支持此命令。")
     except CoreError as exc:

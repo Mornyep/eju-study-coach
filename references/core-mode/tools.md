@@ -13,6 +13,8 @@ B版保留以下接口，并增加[12个资料、工作台及回忆工具](b-too
 |read_material|session_id, resource_id, section="stem", offset=0, limit=6000|stem或coach；文本分页，注册二进制返回受控路径，不自动识别|
 |read_learning_records|session_id, after=0, limit=10, item_id=null, event_id=null, include_legacy_draft=false|原事件、origin、next_cursor、has_more；需旧未完题时显式读draft|
 |read_record_detail|session_id, record_type, event_id=null, offset=0, limit=6000, source_sha256=null|event/profile/legacy_draft/legacy_sources/legacy_source原始JSON片段；json_fragment、next_offset、has_more、total_characters、sha256|
+|export_portable_record|session_id|只读。返回text（可携带的「EJU 学习记录」完整交接）、revision、counts、sha256；原样交给学习者，不是保存回执或备份|
+|import_portable_record|session_id, expected_revision, request_id, text|保存带回的记录原文（≤50000字，须以「EJU 学习记录」开头）为资料；evidence_created=false；同一原文返回already_imported=true且不重复保存|
 |record_learning_event|session_id, expected_revision, event|事实保存；event.id作为幂等请求标识|
 |save_learning_plan|session_id, expected_revision, request_id, plan|保存管理决定，attempts_added=0|
 |import_material|session_id, expected_revision, request_id, inbox_name|仅vault/inbox单文件名；回执resource_id/sha256，extracted=false|
@@ -48,6 +50,6 @@ save_learning_plan需objective/next_action/reason/status(active|paused|completed
 
 ## 不可用或冲突
 
-ok=false/error.code表示失败，不说保存成功。read_material available=false或缺资源说明具体缺口，继续可独立处理的部分；不要从摘要拼真题。prepare_feedback仅草稿，不能说已投稿。import-v5、backup、restore、export是CLI维护入口，不编同名MCP调用。
+ok=false/error.code表示失败，不说保存成功。read_material available=false或缺资源说明具体缺口，继续可独立处理的部分；不要从摘要拼真题。prepare_feedback仅草稿，不能说已投稿。import-v5、backup、restore、export、export-record是CLI维护入口，不编同名MCP调用。
 
 read_material.status是当前争议/纠正状态，catalog_status是内容初始审核状态；usable_for_assessment=false时可讨论题目疑义，但不当正常测评答案使用。

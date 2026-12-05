@@ -183,9 +183,10 @@ from .practice_loop import PracticeLoopMixin
 
 from .review_loop import ReviewLoopMixin
 from .writing_loop import WritingLoopMixin
+from .portable_record import PortableRecordMixin
 
 
-class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, PracticeLoopMixin, ReviewLoopMixin, WritingLoopMixin):
+class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, PracticeLoopMixin, ReviewLoopMixin, WritingLoopMixin, PortableRecordMixin):
     def __init__(self, vault: str | Path):
         self.root = Path(vault).expanduser().absolute()
         if is_link(self.root):
