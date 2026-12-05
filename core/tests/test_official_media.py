@@ -33,7 +33,7 @@ class OfficialMediaTests(CoreCase):
             self.assert_error('question_image_missing',self.core.read_question_images,self.sid,MAP)
             self.assert_error('item_unavailable',self.core.present_learning_task,self.sid,self.rev,'blocked',MAP,'show')
         for index,item in enumerate(x['id'] for x in self.core.items.values() if x.get('kind')=='official' and 'integrated' in x['subjects']):
-            self.save({'id':'seen'+str(index),'type':'exposure','itemId':item,'level':'stem','source':'codex_report'})
+            self.save({'id':'seen'+str(index),'type':'exposure','itemId':item,'level':'stem','source':'coach_report'})
         self.assertTrue(self.core.get_task_candidates(self.sid,10,'integrated')['no_candidate'])
         self.assertTrue(self.core.get_task_candidates(self.sid,10,'integrated','supplement')['candidates'])
 
@@ -62,7 +62,7 @@ class OfficialMediaTests(CoreCase):
 
     def test_figure_and_original_table_are_not_independent_unseen_variants(self):
         self.assertNotIn('|',self.core.items[FIGURE]['stem'])
-        self.save({'id':'saw-table','type':'exposure','itemId':'eju-original-geography-01','level':'stem','source':'codex_report'})
+        self.save({'id':'saw-table','type':'exposure','itemId':'eju-original-geography-01','level':'stem','source':'coach_report'})
         self.assertNotIn(FIGURE,[x['item_id']for x in self.core.get_task_candidates(self.sid,10,'integrated','supplement')['candidates']])
 
     def test_authenticated_http_picture_and_workbench_keep_full_pages(self):

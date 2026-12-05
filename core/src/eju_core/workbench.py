@@ -75,7 +75,7 @@ class WorkbenchMixin:
                 raise CoreError('task_active', '已有未完任务；先保存暂停位置，再安排下一项。')
             e = dict(id=request_id, type='task', itemId=item_id, itemVersion=item['version'], instruction=instruction,
                      createdAt=stamp(), date=today(), sessionId=session_id)
-            self.insert_event(db, e, 'native_codex')
+            self.insert_event(db, e, 'native_agent')
             return self.finish_request(db, request_id, digest, task_id=request_id, learner_exposure_recorded=False)
 
     def read_workbench(self, session_id):
@@ -139,7 +139,7 @@ class WorkbenchMixin:
             extra = {}
             if action in ('show', 'hint', 'answer'):
                 if action=='hint' and not self.task_hint(item):
-                    raise CoreError('hint_unavailable','这题尚无核对过的提示，请回到 Codex 说明卡住的位置。')
+                    raise CoreError('hint_unavailable','这题尚无核对过的提示，请回到聊天，向教练说明卡住的位置。')
                 level = {'show':'stem', 'hint':'hint', 'answer':'answer'}[action]
                 e = self.validate_native(db, dict(id=request_id, type='exposure', itemId=item['id'], level=level,
                                                  source='workbench', task_id=task_id), session_id)
@@ -201,5 +201,5 @@ class WorkbenchMixin:
             # Coach-only card answers, source quotes and scheduling internals must never leak via learner history.
             if event.get('type','').startswith('recall_'):
                 row['event']={k:event[k] for k in ('id','type','date','card_id','status') if k in event}
-                row['event']['details']='回忆内容由 Codex 在相应学习轮次中展示。'
+                row['event']['details']='回忆内容由教练在相应学习轮次中展示。'
         return result

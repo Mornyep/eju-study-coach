@@ -218,9 +218,18 @@ class PersistenceTests(CoreCase):
 
 
 class EvidenceTests(CoreCase):
+    def test_legacy_exposure_source_value_is_still_accepted(self):
+        # Libraries written before the rename carry source="codex_report"; new writes use "coach_report".
+        r = self.save(dict(id="legacy-source", type="exposure", itemId=self.item["id"], level="stem",
+                           source="codex_report"))
+        self.assertTrue(r["saved"])
+        with self.assertRaises(CoreError):
+            self.save(dict(id="bad-source", type="exposure", itemId=self.item["id"], level="stem",
+                           source="someone_else"))
+
     def test_hint_floor_cannot_be_lowered_and_does_not_upgrade(self):
         self.save(dict(id="hint", type="exposure", itemId=self.item["id"], level="hint",
-                       hint="H2", source="codex_report"))
+                       hint="H2", source="coach_report"))
         r = self.save(self.attempt(hint="H0"))
         self.assertEqual(r["applied_hint"], "H2")
         self.review()
@@ -232,12 +241,12 @@ class EvidenceTests(CoreCase):
         self.assertEqual(stored["hint"], "H2")
 
     def test_stem_in_same_session_vs_stopped_reopened(self):
-        self.save(dict(id="stem", type="exposure", itemId=self.item["id"], level="stem", source="codex_report"))
+        self.save(dict(id="stem", type="exposure", itemId=self.item["id"], level="stem", source="coach_report"))
         self.save(self.attempt())
         self.review()
         self.assertTrue(all(e["stage"] == 1 for e in self.resume()["evidence"]))
         other = self.core.items["STEM-M1-CP-C"]
-        self.save(dict(id="stem2", type="exposure", itemId=other["id"], level="stem", source="codex_report"))
+        self.save(dict(id="stem2", type="exposure", itemId=other["id"], level="stem", source="coach_report"))
         self.plan()
         self.resume()  # A new session cannot call the old displayed question unseen.
         self.save(self.attempt(id="a2", itemId=other["id"], itemVersion=other["version"],
@@ -466,7 +475,7 @@ class MediaBackupTests(CoreCase):
         self.assertFalse((self.base/"restore2").exists())
 
     def test_pause_closes_same_session_first_exposure_exception(self):
-        self.save(dict(id="stem",type="exposure",itemId=self.item["id"],level="stem",source="codex_report"))
+        self.save(dict(id="stem",type="exposure",itemId=self.item["id"],level="stem",source="coach_report"))
         self.plan()
         self.save(self.attempt())
         self.review()

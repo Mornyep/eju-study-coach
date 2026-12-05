@@ -14,7 +14,7 @@ class RecallStoreTests(unittest.TestCase):
  def event(self,type='recall_attempt',rid='attempt1',**extra):
   e=dict(id=rid,type=type,trial_id='trial1')
   if type=='recall_attempt':e.update(answer='各结果等可能',hint='H0',answer_seen_before=False,guessed=False)
-  else:e.update(level='answer',source='codex_report')
+  else:e.update(level='answer',source='coach_report')
   e.update(extra);return self.save(self.core.record_recall_event(self.sid,self.rev,e))
  def review(self,**extra):
   args=dict(session_id=self.sid,expected_revision=self.rev,request_id='review1',attempt_id='attempt1',rating='Good',result='correct',note='与来源中的等可能条件一致。');args.update(extra);return self.save(self.core.review_recall_attempt(**args))

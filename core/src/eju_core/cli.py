@@ -13,7 +13,7 @@ from .store import Core, sha
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Codex EJU local learning core")
+    parser = argparse.ArgumentParser(description="EJU local learning core")
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--vault", help="Explicit private learning vault; never inferred from current directory")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -41,6 +41,8 @@ def main(argv=None):
     restore.add_argument("destination")
     export = commands.add_parser("export", help="Export structured records without binary media")
     export.add_argument("destination")
+    record = commands.add_parser("export-record", help="Write the portable text learning record to a new file")
+    record.add_argument("destination")
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
@@ -84,7 +86,7 @@ def main(argv=None):
                               "ok": not problems, "version": __version__, "revision": core.meta(db, "revision"),
                               "schema_version": core.meta(db, "schema_version"), "artifact_problems": problems,
                               "unregistered_originals": unregistered,
-                              "meaning": "本地库检查；不代表 Codex 桌面端已接入或模型已调用。"}
+                              "meaning": "本地库检查；不代表宿主应用已接入或模型已调用。"}
             elif args.command == "import-v5":
                 file = Path(args.file)
                 if file.stat().st_size > 12_000_000:
@@ -103,6 +105,13 @@ def main(argv=None):
                     json.dump(core.export_json(), f, ensure_ascii=False, indent=2)
                     f.write("\n")
                 result = {"ok": True, "exported": str(output), "binary_media_included": False}
+            elif args.command == "export-record":
+                output = Path(args.destination)
+                record = core.export_portable_record()
+                with private_text_create(output) as f:
+                    f.write(record["text"])
+                result = {"ok": True, "exported": str(output), "revision": record["revision"],
+                          "counts": record["counts"], "is_backup": False}
             else:
                 raise CoreError("unsupported", "不支持此命令。")
     except CoreError as exc:

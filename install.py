@@ -13,7 +13,7 @@ import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.0.0b11'
+VERSION = '1.2.0'
 
 
 def runtime_python(root, platform=None):
@@ -98,8 +98,8 @@ def state_read(app):
 
 def copy_payload(app):
     # An interrupted copy can be completed only with byte-identical existing files.
-    names=('core','eju-study-coach-codex')
-    singles=('launch.py','install.py','requirements-lock.txt','INSTALL.md','import_official.py','README.md','SECURITY.md','PRIVACY.md','THIRD_PARTY_NOTICES.md','RELEASE_NOTES.md','LICENSE.txt','WINDOWS_VALIDATION.md')
+    names=('core','references','templates','scripts','assets')
+    singles=('SKILL.md','launch.py','install.py','requirements-lock.txt','INSTALL.md','import_official.py','README.md','SECURITY.md','PRIVACY.md','THIRD_PARTY_NOTICES.md','RELEASE_NOTES.md','LICENSE.txt','WINDOWS_VALIDATION.md')
     rows=[p for name in names for p in (HERE/name).rglob('*') if p.is_file() and not any(x in ('.venv','__pycache__','.DS_Store') for x in p.parts) and p.suffix!='.pyc']
     rows += [HERE/name for name in singles if (HERE/name).is_file()]
     expected={p.relative_to(HERE) for p in rows}
@@ -187,7 +187,7 @@ def install(app, vault, workspace, *, allow_network=False, wheelhouse=None, resu
         else:subprocess.run([str(python),str(app/'core/run.py'),'init',str(vault)],check=True)
         state['created_paths'].append(str(vault));state['attempted_new_paths'].append(str(workspace))
         save('configuring_workspace')
-        subprocess.run([str(python),str(app/'core/configure_codex.py'),'--python',str(python),'--workspace',str(workspace),'--vault',str(vault)],check=True)
+        subprocess.run([str(python),str(app/'core/configure_workspace.py'),'--python',str(python),'--workspace',str(workspace),'--vault',str(vault)],check=True)
         state['created_paths'].append(str(workspace))
         (app/'打开工作台.cmd').write_text('@echo off\nsetlocal DisableDelayedExpansion\n"%~dp0.venv\\Scripts\\python.exe" "%~dp0launch.py" workbench\npause\n',encoding='utf-8')
         (app/'打开工作台.command').write_text('#!/bin/sh\ncd -- "$(dirname -- "$0")" || exit 1\nexec .venv/bin/python launch.py workbench\n',encoding='utf-8');(app/'打开工作台.command').chmod(0o700)
@@ -203,16 +203,16 @@ def install(app, vault, workspace, *, allow_network=False, wheelhouse=None, resu
 
 def wizard():
     if not sys.stdin.isatty():raise ValueError('The setup wizard requires a local interactive terminal.')
-    base=Path.home()/'EJU-Codex-Beta'
-    print('EJU Codex Beta 11 · 本机安装向导\n需要 Python 3.12–3.14。不会下载 OCR 模型。')
+    base=Path.home()/'EJU-Study-Coach'
+    print('EJU 学习教练 1.2.0 · 本机安装向导\n需要 Python 3.12–3.14。不会下载 OCR 模型。')
     mode=input('安装方式：1 新安装；2 重试中断的安装；3 从已完成的 Beta 安装复制升级 [1]：').strip() or '1'
     if mode not in ('1','2','3'):raise ValueError('请选择 1、2 或 3。')
     def path(prompt,default):return Path(input(prompt+' ['+str(default)+']：').strip() or default).expanduser().absolute()
-    app=path('新程序目录' if mode!='2' else '上次安装的程序目录',base/'app-1.0.0b11')
+    app=path('新程序目录' if mode!='2' else '上次安装的程序目录',base/'app-1.2.0')
     if mode=='2':
         prior=state_read(checked_path(app));vault=Path(prior['vault']);workspace=Path(prior['workspace']);upgrade=prior.get('upgrade_from')
     else:
-        vault=path('新的私人学习库目录',base/'private-vault-b11');workspace=path('新的 Codex 学习项目目录',base/'Codex 学习项目 Beta 11')
+        vault=path('新的私人学习库目录',base/'private-vault-1.2');workspace=path('新的学习项目目录',base/'学习项目 1.2')
         upgrade=path('旧版本程序目录',base/'app-1.0.0b1') if mode=='3' else None
     print('依赖方式：1 从 PyPI 下载锁定依赖（联网）；2 使用本地 wheel 文件夹（离线）。')
     dependency=input('请选择 [2]：').strip() or '2'
@@ -222,7 +222,7 @@ def wizard():
         raw=input('本地 wheel 文件夹：').strip()
         if not raw:raise ValueError('请提供本地 wheel 文件夹，或重新选择联网安装。')
         wheels=Path(raw).expanduser()
-    print(f'程序：{app}\n学习库：{vault}\nCodex 项目：{workspace}')
+    print(f'程序：{app}\n学习库：{vault}\n学习项目：{workspace}')
     if upgrade:print('将旧学习库复制到新库。切换后请只使用新学习项目；两份库不会自动合并。')
     if input('输入 INSTALL 开始安装：').strip()!='INSTALL':
         print('已取消，未开始安装。');return None
@@ -230,11 +230,11 @@ def wizard():
 
 
 def main(argv=None):
-    base = Path.home() / 'EJU-Codex-Beta'
+    base = Path.home() / 'EJU-Study-Coach'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--app', type=Path, default=base / 'app-1.0.0b11')
+    parser.add_argument('--app', type=Path, default=base / 'app-1.2.0')
     parser.add_argument('--vault', type=Path, default=base / 'private-vault')
-    parser.add_argument('--workspace', type=Path, default=base / 'Codex 学习项目')
+    parser.add_argument('--workspace', type=Path, default=base / '学习项目')
     parser.add_argument('--allow-network', action='store_true', help='Authorize downloading hash-locked dependencies from PyPI only; no OCR/models.')
     parser.add_argument('--wheelhouse', type=Path, help='Offline local directory containing all locked wheels; pip uses --no-index.')
     parser.add_argument('--wizard',action='store_true',help='Interactive first-use setup')

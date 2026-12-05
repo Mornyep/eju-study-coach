@@ -11,7 +11,7 @@ CORE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(CORE/'src'))
 from eju_core.store import Core
 from eju_core.errors import CoreError
-spec=importlib.util.spec_from_file_location('eju_configure',CORE/'configure_codex.py')
+spec=importlib.util.spec_from_file_location('eju_configure',CORE/'configure_workspace.py')
 configure_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(configure_module)
 
 
@@ -27,7 +27,15 @@ class ConfigureTests(unittest.TestCase):
         self.assertFalse(result['desktop_loaded']);self.assertFalse(result['global_config_changed'])
         config=tomllib.loads((entry/'.codex/config.toml').read_text())['mcp_servers']['eju_core']
         self.assertTrue(Path(config['command']).is_file())
-        self.assertTrue((entry/'.agents/skills/eju-study-coach-codex/SKILL.md').is_file())
+        self.assertTrue((entry/'.agents/skills/eju-study-coach/SKILL.md').is_file())
+        self.assertTrue((entry/'.claude/skills/eju-study-coach/references/core-mode.md').is_file())
+        for root in ('.agents','.claude'):
+            skill=entry/root/'skills/eju-study-coach'
+            packs=json.loads(subprocess.check_output([sys.executable,str(skill/'scripts/eju_estimate.py'),'list'],text=True,encoding='utf-8'))
+            self.assertEqual([p['id'] for p in packs],['2026-2-ja-tokyo'])
+        mcp=json.loads((entry/'.mcp.json').read_text(encoding='utf-8'))['mcpServers']['eju_core']
+        self.assertEqual([mcp['command'],*mcp['args']],[config['command'],*config['args']])
+        self.assertEqual((entry/'.gitignore').read_text().split(),['.codex/config.toml','.mcp.json'])
         command=[config['command'],*config['args'][:-1],'status']
         status=json.loads(subprocess.check_output(command,text=True,cwd=entry))
         self.assertEqual(status['revision'],0);self.assertEqual(status['event_count'],0)

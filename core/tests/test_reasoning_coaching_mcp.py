@@ -57,7 +57,7 @@ server.build_server(str(base / "vault")).run(transport="stdio")
                 async with ClientSession(read, write, read_timeout_seconds=15) as session:
                     initialized = await session.initialize()
                     self.assertEqual(initialized.server_info.name, "eju-learning-core")
-                    self.assertEqual(initialized.server_info.version, "1.0.0b11")
+                    self.assertEqual(initialized.server_info.version, "1.2.0")
                     origin = json.loads((self.root / "process-origin.json").read_text(encoding="utf-8"))
                     self.assertEqual(Path(origin["review_loop"]).resolve(), source / "eju_core" / "review_loop.py")
                     self.assertEqual(origin["executable"], sys.executable)

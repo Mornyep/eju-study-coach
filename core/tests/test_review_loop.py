@@ -111,7 +111,7 @@ class ReviewLoopTests(unittest.TestCase):
         self.assertEqual((note["attemptId"], note["itemId"], note["itemVersion"]), ("attempt", "source", "v1-source"))
         self.assertEqual((note["basis_reflection_id"], note["basis_reason_review_id"]), ("reflection", "reason-check"))
         with self.core.connection() as db:
-            self.assertEqual(db.execute("SELECT origin FROM events WHERE id='note'").fetchone()[0], "native_codex")
+            self.assertEqual(db.execute("SELECT origin FROM events WHERE id='note'").fetchone()[0], "native_agent")
         self.note("note-two", summary="更新说明")
         self.assertEqual(self.core.export_json()["events"][-1]["previous_id"], "note")
         self.assertEqual(self.core.export_json()["events"][-2], note)

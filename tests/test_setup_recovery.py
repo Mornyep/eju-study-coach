@@ -7,8 +7,8 @@ class SetupRecoveryTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name).resolve()
   self.source=self.base/'source';self.source.mkdir()
-  for name in ('core','eju-study-coach-codex'):(self.source/name).mkdir()
-  for name in ('install.py','launch.py','INSTALL.md','core/run.py','eju-study-coach-codex/SKILL.md'):(self.source/name).write_text('payload')
+  for name in ('core','references','templates','scripts','assets'):(self.source/name).mkdir()
+  for name in ('install.py','launch.py','INSTALL.md','core/run.py','SKILL.md','references/a.md'):(self.source/name).write_text('payload')
   (self.source/'requirements-lock.txt').write_text('x==1 --hash=sha256:abcd')
   (self.source/'manifest.json').write_text('{}')
   self.app=self.base/'app';self.vault=self.base/'vault';self.workspace=self.base/'workspace'

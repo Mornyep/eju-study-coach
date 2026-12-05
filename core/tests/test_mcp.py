@@ -54,7 +54,8 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
                                      "read_documents","review_document_segment","read_document_page",
                                      "create_recall_card","read_recall_cards","start_recall","record_recall_event","review_recall_attempt","read_question_images",
                                      "read_writing_drafts","read_writing_resume","read_writing_context","save_writing_draft","save_writing_feedback",
-                                     "read_study_review","get_next_practice","read_review_queue","read_coaching_context","save_coaching_note"})
+                                     "read_study_review","get_next_practice","read_review_queue","read_coaching_context","save_coaching_note",
+                                     "export_portable_record","import_portable_record"})
             r = await self.tool(s,"resume_learning")
             self.assertTrue(r["ok"])
             sid = r["session_id"]
@@ -168,7 +169,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             core=Core(self.vault);item=core.items["STEM-M1-CP-F"]
             h=await self.tool(s,"record_learning_event",{"session_id":sid,"expected_revision":0,
                          "event":{"id":"hint1","type":"exposure","itemId":item["id"],"level":"hint",
-                                  "hint":"H1","source":"codex_report"}})
+                                  "hint":"H1","source":"coach_report"}})
             self.assertTrue(h["saved"])
             a=await self.tool(s,"record_learning_event",{"session_id":sid,"expected_revision":1,
                          "event":{"id":"a1","type":"attempt","itemId":item["id"],"itemVersion":item["version"],

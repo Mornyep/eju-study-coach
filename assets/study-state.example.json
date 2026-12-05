@@ -1,0 +1,18 @@
+{
+  "example_notice": "虚构的格式示例，不是任何人的学习记录。",
+  "exam_date": "2099-06-20",
+  "items": [
+    {"id": "ex-01", "source": "原创练习 条件概率 v1", "subject": "数学1", "node": "条件概率",
+     "events": [{"date": "2099-05-01", "result": "wrong"}, {"date": "2099-05-04", "result": "independent"}],
+     "cause": "读题/日语理解", "fix": "先圈出「分かったとき」后面的条件，分母只数满足条件的情况",
+     "retest_date": "2099-05-08", "retest_status": "planned",
+     "card": {"front": "条件概率的分母数什么？", "back": "只数已知条件成立的情况，不是全部情况"}},
+    {"id": "ex-02", "source": "原创练习 条件概率 v2", "subject": "数学1", "node": "条件概率",
+     "events": [{"date": "2099-05-04", "result": "independent"}, {"date": "2099-05-09", "result": "independent"}]},
+    {"id": "ex-03", "source": "原创练习 接续词 v1", "subject": "日本語 読解", "node": "逆接与让步",
+     "events": [{"date": "2099-05-02", "result": "hinted"}],
+     "cause": "知识", "fix": "「ものの」后面才是作者要说的", "self_marked": true},
+    {"id": "ex-04", "source": "原创练习 需求曲线 v1", "subject": "総合科目", "node": "需求与供给",
+     "events": [{"date": "2099-05-03", "result": "answer_seen"}]}
+  ]
+}

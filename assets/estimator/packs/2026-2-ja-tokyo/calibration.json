@@ -1,0 +1,229 @@
+{
+ "official_source": "JASSO「日本留学試験 実施結果の概要」各回 PDF 的「科目別平均点等一覧」（2023-1 至 2025-2 为直接解析 PDF 文本；2026-1 经小红书转载图读取）",
+ "official_index": "https://www.jasso.go.jp/ryugaku/eju/about/data/result/index.html",
+ "official": [
+  {
+   "session": "2023-1",
+   "n": 22091,
+   "listening": {
+    "mean": 100.9,
+    "max": 176,
+    "min": 29,
+    "sd": 29.2
+   },
+   "reading": {
+    "mean": 134.4,
+    "max": 198,
+    "min": 26,
+    "sd": 36.7
+   },
+   "total": {
+    "mean": 235.3,
+    "max": 374,
+    "min": 55,
+    "sd": 60.7
+   },
+   "writing": {
+    "mean": 32.5,
+    "max": 50,
+    "min": 0,
+    "sd": 10.1
+   }
+  },
+  {
+   "session": "2023-2",
+   "n": 19217,
+   "listening": {
+    "mean": 106.0,
+    "max": 176,
+    "min": 29,
+    "sd": 29.9
+   },
+   "reading": {
+    "mean": 136.1,
+    "max": 198,
+    "min": 26,
+    "sd": 37.6
+   },
+   "total": {
+    "mean": 242.1,
+    "max": 374,
+    "min": 55,
+    "sd": 62.7
+   },
+   "writing": {
+    "mean": 34.7,
+    "max": 50,
+    "min": 0,
+    "sd": 9.2
+   }
+  },
+  {
+   "session": "2024-1",
+   "n": 22241,
+   "listening": {
+    "mean": 102.3,
+    "max": 174,
+    "min": 29,
+    "sd": 31.0
+   },
+   "reading": {
+    "mean": 135.0,
+    "max": 198,
+    "min": 31,
+    "sd": 37.1
+   },
+   "total": {
+    "mean": 237.3,
+    "max": 372,
+    "min": 60,
+    "sd": 61.8
+   },
+   "writing": {
+    "mean": 33.0,
+    "max": 50,
+    "min": 0,
+    "sd": 9.8
+   }
+  },
+  {
+   "session": "2024-2",
+   "n": 21072,
+   "listening": {
+    "mean": 102.1,
+    "max": 174,
+    "min": 29,
+    "sd": 29.7
+   },
+   "reading": {
+    "mean": 137.6,
+    "max": 198,
+    "min": 31,
+    "sd": 36.6
+   },
+   "total": {
+    "mean": 239.7,
+    "max": 372,
+    "min": 60,
+    "sd": 61.2
+   },
+   "writing": {
+    "mean": 33.2,
+    "max": 50,
+    "min": 0,
+    "sd": 9.6
+   }
+  },
+  {
+   "session": "2025-1",
+   "n": 24648,
+   "listening": {
+    "mean": 99.7,
+    "max": 173,
+    "min": 26,
+    "sd": 30.2
+   },
+   "reading": {
+    "mean": 133.5,
+    "max": 198,
+    "min": 24,
+    "sd": 38.8
+   },
+   "total": {
+    "mean": 233.2,
+    "max": 371,
+    "min": 50,
+    "sd": 63.4
+   },
+   "writing": {
+    "mean": 32.8,
+    "max": 50,
+    "min": 0,
+    "sd": 10.4
+   }
+  },
+  {
+   "session": "2025-2",
+   "n": 23883,
+   "listening": {
+    "mean": 100.0,
+    "max": 173,
+    "min": 26,
+    "sd": 30.2
+   },
+   "reading": {
+    "mean": 135.4,
+    "max": 198,
+    "min": 24,
+    "sd": 34.8
+   },
+   "total": {
+    "mean": 235.4,
+    "max": 371,
+    "min": 50,
+    "sd": 59.5
+   },
+   "writing": {
+    "mean": 34.3,
+    "max": 50,
+    "min": 0,
+    "sd": 9.5
+   }
+  },
+  {
+   "session": "2026-1",
+   "n": 26297,
+   "listening": {
+    "mean": 100.8,
+    "max": 175,
+    "min": 30
+   },
+   "reading": {
+    "mean": 136.2,
+    "max": 199,
+    "min": 28
+   },
+   "total": {
+    "mean": 237.0,
+    "max": 374,
+    "min": 58,
+    "sd": 61.9
+   },
+   "writing": {
+    "mean": 33.1,
+    "max": 50,
+    "min": 0
+   }
+  }
+ ],
+ "same_year_rule": "2023、2024、2025 三个年度里，同一年度第1回与第2回的最高分和最低分完全相同（読解 198/198/198，聴解・聴読解 176/174/173）。据此推断 2026 年第2回与第1回相同：読解 199、聴解・聴読解 175。这是从三年数据归纳的规律，不是 JASSO 的明文说明。",
+ "teacher_heuristics": [
+  "读解普通题按约 8 分估，歧义题按低分估",
+  "听解每题拉满约 6–7 分；听读解大分题约 7–8 分，低分题 1–2 分或不扣",
+  "阅读只错一个也有可能满分；听力错5-6个约150-160（小红书评论区老师）"
+ ],
+ "nov_2026_impressions": [
+  "新东方前途塾复盘：整体难度平稳，没有偏难怪题；听力干扰信息多，图表题读图量加大",
+  "考生帖：有「第二回比第一回难」「到底是谁觉得简单」等帖子，评论各约20条，说法不一"
+ ],
+ "ceiling_prior": {
+  "R": {
+   "mid": 199,
+   "lo": 198,
+   "hi": 199
+  },
+  "L": {
+   "mid": 175,
+   "lo": 174,
+   "hi": 176
+  }
+ },
+ "floor_prior": 28,
+ "official_explainer": "https://www.jasso.go.jp/ryugaku/eju/about/score/touka.html",
+ "item_mentions": {
+  "threads": 16,
+  "comments_scanned": 1198,
+  "collected": "2026-11-12",
+  "note": "本场考后对答案帖的规模，只有计数。逐题被提到的次数用来定题档，不在这里公开。"
+ }
+}

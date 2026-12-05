@@ -45,7 +45,7 @@ class WritingContinuityTests(WritingFixtures, unittest.TestCase):
         self.assertEqual(summary["drafts"][0]["last_activity_at"], "2001-01-01T00:00:00+00:00")
         self.assertEqual(summary["drafts"][0]["activity_seq"], 3)
         self.draft("old-revision", "本人の新しい稿", "old")
-        self.seed(dict(id="read-exposure", type="exposure", itemId="writing", level="stem", source="codex_report"))
+        self.seed(dict(id="read-exposure", type="exposure", itemId="writing", level="stem", source="coach_report"))
         self.assertEqual(self.summary()["drafts"][0]["activity_seq"], 4)
         self.assertEqual(self.summary()["drafts"][0]["latest_version_id"], "old-revision")
         # Creation-order pagination remains unchanged even when old is edited.
