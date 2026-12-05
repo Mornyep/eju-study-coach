@@ -1,8 +1,94 @@
-# 日语记述 · 首版内容
+# 日本语记述：逐题定位目录
 
-以下是软件登记的内容，不表示所有题目已可用。官方原页须按随包说明本地导入；缺图时不能发题。原创仅作为辅助或明确的基础补练。
+标注单元 86。摘要可能含解题提示，只供教练选材；不能替代原题。代码见 [索引代码](../index-codes.md)，文件ID见 [文件定位](files.md)。PDF页从1计。
 
-- `CG-JW-F`：日语记述 · 原创练习（original）
-- `CG-JW-C`：日语记述 · 原创练习（original）
-- `CG-JW-T`：日语记述 · 原创练习（original）
-- `CG-JW-D`：日语记述 · 原创练习（original）
+只读取当前知识点或题型相关行。潜在错因不是学习者表现；not_checked 适用于本目录全部答案。旧纲、缺材料和重复条目不能直接当独立诊断题。
+
+|ID|PDF页／题号|知识点|题型|潜在错因|状态|短摘要|
+|---|---|---|---|---|---|---|
+|F0094-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|学生宿舍建于城市或乡村：选立场并给理由，旧卷约400字|
+|F0094-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|儿童电脑教育积极使用或只学基础：选择立场论证|
+|F0095-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|国外工作语言能力应尽量熟练或够用即可：选立场给理由|
+|F0095-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|农药禁用或允许少量使用：在健康与收成之间论证立场|
+|F0096-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|学生广泛经历或深入钻研一事：选择立场给理由|
+|F0096-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|高层住宅选择低楼层或高楼层并论证，旧约400字|
+|F0097-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|外语作文先母语后翻译或直接外语写作：选择立场论证|
+|F0097-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|年轻时储蓄或把钱用于有意义经历的立场与理由|
+|F0098-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|食物全部自给或允许部分进口的立场论证|
+|F0098-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|小学算数按成绩分班或不分班的理由论证|
+|F0099-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|缓解拥堵应减车或增加道路容量的立场理由|
+|F0099-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|未来方向入学前决定或在大学探索决定|
+|F0100-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|语言初学选择同母语班或多母语班并论证|
+|F0100-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|首次独自海外观光是否依赖指南书|
+|F0101-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|世界车辆通行方向应否统一的立场论证|
+|F0101-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|以教师立场讨论小学长假作业的必要性|
+|F0102-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|比较统一供餐与自带午餐双方利弊后选择|
+|F0102-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|比较政治家年长退休与继续任职双方利弊后选择|
+|F0103-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|选择师生或清洁公司打扫教室并提及另一方|
+|F0103-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|外来语使用的立场与理由，须触及另一方看法|
+|F0104-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|医师统一退休年龄制度的立场论证并提及另一方|
+|F0104-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|小学就近入学与自由择校的立场论证并提及另一方|
+|F0105-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|大学先专业或先广泛学习，论证并涉及另一方|
+|F0105-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|在家或办公室工作，理由并涉及另一方|
+|F0106-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|外籍居民多语服务与当地语言学习支持的优先选择，涉及另一方|
+|F0106-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|夜间灯饰赞反立场及理由，涉及另一方|
+|F0107-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|手写或电脑作文以日语学习效果为评价标准并涉及另一方|
+|F0107-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|高中生一年留学住寄宿家庭或宿舍，以未来效用论证|
+|F0108-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|在职人士大学教育远程或夜间假日现场课，比较后立论|
+|F0108-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|珍贵自然区域是否限制游客，给理由并触及另一方|
+|F0109-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|年轻人择业听从自身意愿或他人建议，含另一方观点|
+|F0109-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|大学图书馆是否全天开放，提出理由并比较|
+|F0110-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|比较网络与报纸获知新闻后表达观点，400至500字|
+|F0110-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|大学入学仅凭面试的长短处及本人意见|
+|F0111-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|说明本人国家或熟悉地区饮食变化，预测未来并给理由|
+|F0111-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|说明熟悉地区人口向城市集中影响，预测未来并给理由|
+|F0112-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|说明熟悉地区环境问题现状，提出具体应对|
+|F0112-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|说明国际婚姻产生的问题与具体应对，非只列优点|
+|F0113-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|举一种科技说明利点与问题，不要求必须选赞反立场|
+|F0113-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|用例子说明竞争的长短处，须双面而非只论取胜|
+|F0115-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|说明熟悉地区习俗变化并评价，不必凭空预测或只谈日本|
+|F0115-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|说明熟悉地区青年就业现状再表看法，不只提出泛泛建议|
+|F0116-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|说明熟悉地区用水问题并给对应方案，非泛水资源介绍|
+|F0116-Q002|4／记述主题2|J.writing|essay|E.writing,E.causality|candidate|解释压力健康关系并将健康建议与压力相连|
+|F0117-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|迁居交流方案须提学习当地与传自己文化两例并说明理由|
+|F0117-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|成长策略须触及扬长和补短两法，可组合而非必须排他|
+|F0118-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|匿名发布须解释利点问题并表己见，非只讲网络一般便利|
+|F0118-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|小学记忆教育的双面与意见，勿仅写思考重要|
+|F0119-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|须举例反驳失败必坏，不是自由选择赞否或仅写经验|
+|F0119-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|须举例反驳效率至上，不必否定效率所有价值|
+|F0120-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|举具体缺人职业说明情况与解决策，非求职者过多|
+|F0120-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|举国或地区食品浪费情况并提解法，非只论饥饿|
+|F0121-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|论好领袖须涉及主导与尊成员两型，不等于必须二择一|
+|F0121-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|援助论须兼谈送物人力与知识技能育人，可按情境组合|
+|F0122-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|举衣服保护身体之外作用，不能只复述保暖防伤|
+|F0122-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|举运动技术能力提升之外利点，非仅训练运动能力|
+|F0123-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|深交少数与广结多人两观点均须涉及，可综合立场|
+|F0123-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|工作需什么知识技能和何时学都答，举具体例非泛谈学习优点|
+|F0124-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|旅游地成名引起变化的正负两面均须讨论|
+|F0124-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|更多机器人社会变化正负两面均须讨论|
+|F0125-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|主办世界体育赛愿与不愿两立场均述并理由|
+|F0125-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|大学长假必要与不必要两立场均述并理由|
+|F0127-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|一次性容器仍用的原因加今后办法，非只正反两面|
+|F0127-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|经济差距举具体例说明情况并解决办法|
+|F0128-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|严厉责备孩子必要与不宜两观点均须触及|
+|F0128-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|合作伙伴思维同异两观点均须触及|
+|F0129-Q001|6／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|独居优缺点均触及再自己看法|
+|F0129-Q002|6／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|动物园优缺点均触及再自己看法|
+|F0130-Q001|5／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|访日旅客增加原因及未来预测，非只利弊|
+|F0130-Q002|5／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|高层建筑原因及未来发展预测，非只利弊|
+|F0131-Q001|7／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|低价利弊均需讨论再立场|
+|F0131-Q002|7／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|无纸化利弊均需讨论再立场|
+|F0132-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|宇宙研究开发必要性及立场|
+|F0132-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|小学初中艺术教育必要性非机械两边模板|
+|F0133-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|行动不持续动机消失原因及对策|
+|F0133-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|儿童权利不被保护原因及对策|
+|F0134-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|配送服务存在原因及未来预测非只利弊|
+|F0134-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|纪录更新原因及未来预测|
+|F0135-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|父母管理孩子行为利弊及己见|
+|F0135-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|便捷拍摄录音利弊及己见非手机笼统|
+|F0136-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|留学国工作和出生长大地工作各自优点再论选择，不强求缺点|
+|F0136-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|近产与远地外国食品各自优点再论购买与产地关系|
+|F0137-Q001|3／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|高学历重要和有更重要东西两立场均涉及再己见|
+|F0137-Q002|3／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|传统文化技术由本地成长人守护或他地成长也可，两立场再己见|
+|F0138-Q001|4／记述主题1|J.writing|essay|E.writing,E.language_condition|candidate|不分昼夜活动的好处问题，举具体例再己见非仅夜间工作|
+|F0138-Q002|4／记述主题2|J.writing|essay|E.writing,E.language_condition|candidate|读写网上商品评价感想的好处问题与具体例，不是泛论网购|

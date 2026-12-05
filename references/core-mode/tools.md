@@ -1,6 +1,6 @@
 # EJU Core 基础10工具协议
 
-B版保留以下接口，并增加[12个资料、工作台及回忆工具](codex-b-tools.md)。
+B版保留以下接口，并增加[12个资料、工作台及回忆工具](b-tools.md)。
 
 配置名默认 `eju_core`，实现内服务器名为eju-learning-core；工具前缀由宿主确定，按实际发现调用。服务为STDIO，不是HTTP。下表名称来自当前server.py，不增加拟定但未实现的工具。
 
