@@ -41,6 +41,7 @@ def main(argv=None):
     restore.add_argument("destination")
     export = commands.add_parser("export", help="Export structured records without binary media")
     export.add_argument("destination")
+    commands.add_parser("brief", help="Read-only daily brief for a reminder agent (no session, no writes)")
     record = commands.add_parser("export-record", help="Write the portable text learning record to a new file")
     record.add_argument("destination")
     args = parser.parse_args(argv)
@@ -105,6 +106,8 @@ def main(argv=None):
                     json.dump(core.export_json(), f, ensure_ascii=False, indent=2)
                     f.write("\n")
                 result = {"ok": True, "exported": str(output), "binary_media_included": False}
+            elif args.command == "brief":
+                result = core.daily_brief()
             elif args.command == "export-record":
                 output = Path(args.destination)
                 record = core.export_portable_record()

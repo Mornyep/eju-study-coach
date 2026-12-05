@@ -74,6 +74,7 @@ description: EJU 日本留学試験学习教练。用于日语（读解、聴読
 - 题目或答案有争议：[状态纠正](references/question-review-status.md)、[官方题定位](references/official-anchors.md)
 - 做完整套卷子后的非官方估分：[估分规则](references/estimator.md)
 - 掌握地图、错题本、考前一页、Anki 卡片、日历：[导出](references/study-exports.md)，学习者要了才做
+- 被定时任务或常驻 agent 叫来做每日提醒（不是带学）：[主动提醒](references/proactive-reminders.md)
 - 记录格式：[进度](references/progress.md)、[记录模板](templates/learning-record.md)
 - 官方来源：[来源](references/sources.md)
 

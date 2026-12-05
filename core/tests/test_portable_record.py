@@ -69,6 +69,24 @@ class PortableRecordTests(unittest.TestCase):
         text=self.core.export_portable_record(self.sid)['text']
         self.assertTrue(self.core.import_portable_record(self.sid,0,'round-1',text)['saved'])
 
+    def test_daily_brief_is_read_only_and_quiet_when_nothing_is_due(self):
+        brief=self.core.daily_brief()
+        self.assertTrue(brief['nothing_due']);self.assertIsNone(brief['suggested_first_action'])
+        item=self.item()
+        r=self.core.record_learning_event(self.sid,0,{'id':'a1','type':'attempt','itemId':item['id'],'itemVersion':item['version'],
+            'result':'incorrect','hint':'H0','seenBefore':False,'guessed':False,'answer':'不对的答案','reason':'猜的','grading':'automatic','seconds':None})
+        self.assertTrue(r['saved'],r)
+        before=self.core.export_json()
+        brief=self.core.daily_brief()
+        self.assertFalse(brief['nothing_due']);self.assertEqual(brief['pending_reviews']['count'],1)
+        self.assertIn(item['id'],brief['suggested_first_action'])
+        self.assertNotIn(str(item['answer']),json.dumps(brief,ensure_ascii=False)) if len(str(item['answer']))>3 else None
+        after=self.core.export_json();before.pop('exported_at');after.pop('exported_at')
+        self.assertEqual(before,after)
+        command=[sys.executable,'-m','eju_core.cli','--vault',str(self.vault),'brief']
+        run=subprocess.run(command,capture_output=True,text=True,encoding='utf-8',env={'PYTHONPATH':str(ROOT/'src'),'PATH':'','PYTHONIOENCODING':'utf-8'})
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(json.loads(run.stdout)['format'],'eju-daily-brief')
+
     def test_cli_writes_a_new_file_and_refuses_to_overwrite(self):
         out=Path(self.temp.name)/'record.md'
         command=[sys.executable,'-m','eju_core.cli','--vault',str(self.vault),'export-record',str(out)]
