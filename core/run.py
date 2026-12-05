@@ -1,4 +1,4 @@
-"""Source checkout launcher; no global Python or Codex configuration changes."""
+"""Source checkout launcher; no global Python or host-app configuration changes."""
 import sys
 from pathlib import Path
 

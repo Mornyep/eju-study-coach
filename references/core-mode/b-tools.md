@@ -2,7 +2,7 @@
 
 所有写入沿用 session_id、expected_revision 和唯一请求/事件 ID。只在 ok=true、saved=true 后声称保存。幂等重放看 current_revision；冲突先恢复，不能让旧修订覆盖新事实。单库仍只有一套权威状态。
 
-工作台：`present_learning_task(session_id, expected_revision, request_id, item_id, instruction)`安排已登记完整题。已有active任务先暂停，不能丢未完输入。`read_workbench`读当前题与完整草稿；恢复包只含有限摘要。`workbench_action`在MCP只允许draft/pause/resume；draft的payload为answer、reason、guessed。浏览器自己的show/hint/answer/submit经认证HTTP记录，Codex不能使用它们冒充UI展示。纯聊天出题继续使用A协议的exposure/attempt，并保存计划。浏览器提交后由Codex读取原答案/理由、核对理由，必要时追加reason_review，不重复保存attempt。
+工作台：`present_learning_task(session_id, expected_revision, request_id, item_id, instruction)`安排已登记完整题。已有active任务先暂停，不能丢未完输入。`read_workbench`读当前题与完整草稿；恢复包只含有限摘要。`workbench_action`在MCP只允许draft/pause/resume；draft的payload为answer、reason、guessed。浏览器自己的show/hint/answer/submit经认证HTTP记录，教练不能使用它们冒充UI展示。纯聊天出题继续使用A协议的exposure/attempt，并保存计划。浏览器提交后由教练读取原答案/理由、核对理由，必要时追加reason_review，不重复保存attempt。
 
 Docling：先`import_material`登记inbox单文件。`extract_document(resource_id,max_pages=5)`仅调用显式配置并已安装模型的本机worker，限1–5页；超页会失败，不截断冒充整份。处理失败保留原件，不换云、不无控制重试。大文件由宿主按用户范围预先拆成明确页面副本，再分别登记，原文件不改。
 
@@ -19,7 +19,7 @@ quote必须实际包含于指定来源。你必须核对卡片内容并写review
 
 `record_recall_event(event)`两类：
 
-- 曝光：id、type=recall_exposure、trial_id、level=prompt/hint/answer、source=codex_report/learner_report。
+- 曝光：id、type=recall_exposure、trial_id、level=prompt/hint/answer、source=coach_report/learner_report。
 - 首次回答：id、type=recall_attempt、trial_id、answer、hint=H0–H4、answer_seen_before布尔、guessed布尔。未知不要猜false；先澄清或将本次保留为普通未评分学习事实。
 
 `review_recall_attempt(attempt_id,rating,result,note)`：rating为Again/Hard/Good/Easy，仅表示回忆难度；result为correct/incorrect/ungraded。错误只能Again；未知核对或来源无效会抑制调度。每个首次回答最多应用一次；重复同request_id只回放回执。提示、预先见答案、猜测、跨会话未完轮次不推进FSRS，至少24小时后再做独立回忆。不能把回忆概率解释为解题能力、整科掌握率或EJU分数。

@@ -168,7 +168,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             core=Core(self.vault);item=core.items["STEM-M1-CP-F"]
             h=await self.tool(s,"record_learning_event",{"session_id":sid,"expected_revision":0,
                          "event":{"id":"hint1","type":"exposure","itemId":item["id"],"level":"hint",
-                                  "hint":"H1","source":"codex_report"}})
+                                  "hint":"H1","source":"coach_report"}})
             self.assertTrue(h["saved"])
             a=await self.tool(s,"record_learning_event",{"session_id":sid,"expected_revision":1,
                          "event":{"id":"a1","type":"attempt","itemId":item["id"],"itemVersion":item["version"],

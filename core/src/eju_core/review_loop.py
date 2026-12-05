@@ -293,7 +293,7 @@ class ReviewLoopMixin:
                          hypothesis=hypothesis, source="tutor_summary", previous_id=base_note_id,
                          basis_reflection_id=basis_reflection_id, basis_reason_review_id=basis_reason_review_id,
                          createdAt=stamp(), date=today(), sessionId=session_id, **optional)
-            self.insert_event(db, event, "native_codex")
+            self.insert_event(db, event, "native_agent")
             return self.finish_request(db, request_id, digest, coaching_note_id=request_id,
                                        source_attempt_id=attempt_id)
 

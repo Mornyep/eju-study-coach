@@ -383,7 +383,7 @@ class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, Pract
                     "limits": ["未出现的技能为未知；不输出 EJU 预测分数。",
                                "恢复包是有界视图，完整事件可分页读取。",
                                "模型读取答案不等于学习者看到答案；展示记录需另行保存。",
-                               "本地存储不意味着 Codex 模型推理在本地。"]}
+                               "本地存储不意味着模型推理在本地。"]}
             return bound_resume(payload)
 
     @staticmethod
@@ -659,7 +659,7 @@ class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, Pract
             if h not in ("H0", "H1", "H2", "H3", "H4") or int(h[1]) < int(floor[1]):
                 raise CoreError("invalid_hint", "展示类型与提示等级不符。")
             event["hint"] = h
-            if event.get("source") not in ("codex_report", "learner_report", "workbench"):
+            if event.get("source") not in ("coach_report", "codex_report", "learner_report", "workbench"):
                 raise CoreError("invalid_source", "展示记录必须说明来源。")
         if kind in ("retract", "reason_review", "resolve"):
             target_key = "issueId" if kind == "resolve" else "targetId"
@@ -690,7 +690,7 @@ class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, Pract
             if replay:
                 return replay
             saved = self.validate_native(db, event, session_id)
-            self.insert_event(db, saved, "native_codex")
+            self.insert_event(db, saved, "native_agent")
             return self.finish_request(db, request_id, digest, event_id=request_id,
                                        applied_hint=saved.get("hint"), date=saved["date"])
 
@@ -714,7 +714,7 @@ class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, Pract
             event = {"id": request_id, "type": "profile", "createdAt": stamp(), "date": today(),
                      "sessionId": session_id, "profile_patch": profile,
                      "operation": "merge_preserving_unknown"}
-            self.insert_event(db, event, "native_codex")
+            self.insert_event(db, event, "native_agent")
             self.set_meta(db, "profile", saved)
             return self.finish_request(db, request_id, digest, event_id=request_id)
 
@@ -747,7 +747,7 @@ class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, Pract
                 raise CoreError("item_missing", "计划引用了未登记的题目。")
             event = {"id": request_id, "type": "plan", "createdAt": stamp(), "date": today(),
                      "sessionId": session_id, **plan}
-            self.insert_event(db, event, "native_codex")
+            self.insert_event(db, event, "native_agent")
             return self.finish_request(db, request_id, digest, event_id=request_id, attempts_added=0)
 
     def import_v5(self, raw: str, expected_revision: int, request_id: str, apply: bool = False) -> dict:
@@ -882,7 +882,7 @@ class Core(WorkbenchMixin, DocumentMixin, RecallMixin, QuestionMediaMixin, Pract
                             mimetypes.guess_type(inbox_name)[0] or "application/octet-stream", stamp()))
             event = {"id": request_id, "type": "material", "createdAt": stamp(), "date": today(),
                      "sessionId": session_id, "resource_id": resource_id, "name": inbox_name}
-            self.insert_event(db, event, "native_codex")
+            self.insert_event(db, event, "native_agent")
             return self.finish_request(db, request_id, digest, resource_id=resource_id, sha256=digest_file,
                                        original_retained=True, extracted=False)
 

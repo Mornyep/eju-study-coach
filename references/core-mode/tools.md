@@ -35,8 +35,8 @@ set_profile合并保存本人确认的字段，保留未传入值和旧版未知
 事件必须含id和type。createdAt/date/sessionId/origin/reportedHint由服务写入，**原生事件不传这些字段**；历史日期走CLI迁移，不能把旧作答今天重记为新成功。
 
 - attempt：itemId/itemVersion/answer/reason/result(correct|incorrect|ungraded)/hint(H0–H4)/seenBefore/guessed/seconds(null或测得)/grading(automatic|self_report|external)。nodes由服务取实际题目，不能扩范围；非null seconds须timingSource=learner_report或workbench。本次提示最高级由服务核曝光底线，回执applied_hint为实际等级。
-- exposure：itemId、level(stem|hint|answer)、source(codex_report|learner_report|workbench)，hint可选。stem默认为H0、hint至少H1、answer至少H4。只保存真正已给学习者的内容；若本轮消息尚未发出而没有显示回执，不能把计划当实际展示，可在收到作答时补记确认已显示的同session题面。coach读答案不自动曝光；不要把模型自报当独立UI观测。
-- reason_review：targetId、agrees、note、reviewer(self|tutor)，可选result。本人对照为self，Codex实际审理由为tutor；不能没读就同意。未评分开放题要明确人工结果，自动数值正确仍需理由审核才能独立推进。
+- exposure：itemId、level(stem|hint|answer)、source(coach_report|learner_report|workbench)，hint可选。stem默认为H0、hint至少H1、answer至少H4。只保存真正已给学习者的内容；若本轮消息尚未发出而没有显示回执，不能把计划当实际展示，可在收到作答时补记确认已显示的同session题面。coach读答案不自动曝光；不要把模型自报当独立UI观测。
+- reason_review：targetId、agrees、note、reviewer(self|tutor)，可选result。本人对照为self，教练实际审理由为tutor；不能没读就同意。未评分开放题要明确人工结果，自动数值正确仍需理由审核才能独立推进。
 - issue：itemId、reason；resolve：issueId、itemId、reference、explanation、outcome(confirmed_valid|corrected)。关联必须真实存在，纠正保留旧事件，不能编新版验证。
 - retract：targetId、reason；withdraw不删除源事件。
 - worksheet：transcription、feedback、confirmed、firstError（−1未知，否则从0计行）。照片实际读取/转录未确认不得写confirmed=true。

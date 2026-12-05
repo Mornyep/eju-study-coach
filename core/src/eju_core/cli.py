@@ -13,7 +13,7 @@ from .store import Core, sha
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Codex EJU local learning core")
+    parser = argparse.ArgumentParser(description="EJU local learning core")
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--vault", help="Explicit private learning vault; never inferred from current directory")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -84,7 +84,7 @@ def main(argv=None):
                               "ok": not problems, "version": __version__, "revision": core.meta(db, "revision"),
                               "schema_version": core.meta(db, "schema_version"), "artifact_problems": problems,
                               "unregistered_originals": unregistered,
-                              "meaning": "本地库检查；不代表 Codex 桌面端已接入或模型已调用。"}
+                              "meaning": "本地库检查；不代表宿主应用已接入或模型已调用。"}
             elif args.command == "import-v5":
                 file = Path(args.file)
                 if file.stat().st_size > 12_000_000:

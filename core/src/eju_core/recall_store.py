@@ -97,7 +97,7 @@ class RecallMixin:
             if any(e['type']=='recall_review' and e['trial_id']==trial['id'] for e in events):raise CoreError('trial_closed','此轮已经核对，不能追加更早的曝光或作答。')
             e=dict(event,card_id=card['id'],createdAt=stamp(),date=today(),sessionId=session_id)
             if kind=='recall_exposure':
-                if e.get('level') not in ('prompt','hint','answer') or e.get('source') not in ('codex_report','learner_report'):
+                if e.get('level') not in ('prompt','hint','answer') or e.get('source') not in ('coach_report','codex_report','learner_report'):
                     raise CoreError('invalid_exposure','请说明展示类型与来源。')
             else:
                 if any(x['type']=='recall_attempt' and x['trial_id']==trial['id'] for x in events):raise CoreError('attempt_exists','本轮已有首次回答，请保留它并进行核对。')

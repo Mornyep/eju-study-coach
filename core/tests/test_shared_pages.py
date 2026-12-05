@@ -35,7 +35,7 @@ class SharedPageTests(unittest.TestCase):
     def test_actual_exposure_blocks_sibling_without_rewriting_catalog(self):
         a, b = self.link_pages()
         before = copy.deepcopy(self.core.catalog)
-        self.save(dict(id='view-one', type='exposure', itemId=a['id'], level='stem', source='codex_report'))
+        self.save(dict(id='view-one', type='exposure', itemId=a['id'], level='stem', source='coach_report'))
         for result in (self.preview(), self.core.get_task_candidates(self.sid, subject='math1')):
             self.assertFalse({'shared', 'coarse'} & {i['item_id'] for i in result['candidates']})
             self.assertIn('extra', {i['item_id'] for i in result['candidates']})
@@ -46,7 +46,7 @@ class SharedPageTests(unittest.TestCase):
 
     def test_historical_false_seen_flag_cannot_become_independent(self):
         a, b = self.link_pages()
-        first = self.append(dict(id='old-view', type='exposure', itemId=a['id'], level='stem', source='codex_report'))
+        first = self.append(dict(id='old-view', type='exposure', itemId=a['id'], level='stem', source='coach_report'))
         attempt = self.append(dict(id='legacy-answer', type='attempt', itemId=b['id'], itemVersion=b['version'],
                                    answer='1', reason='synthetic reasoning', result='correct', hint='H0',
                                    seenBefore=False, guessed=False, nodes=b['nodes']))

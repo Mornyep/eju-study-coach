@@ -1,6 +1,6 @@
 # EJU Learning Core 1.0.0 Beta 9
 
-SQLite 事件与恢复、28个 STDIO MCP 工具、本机工作台、图片完整性与 FSRS 回忆。开始使用见 [包说明](../README.md)，安全边界见 [SECURITY](../SECURITY.md)。Core 不包含大模型，Codex 的处理边界单独适用。
+SQLite 事件与恢复、28个 STDIO MCP 工具、本机工作台、图片完整性与 FSRS 回忆。开始使用见 [包说明](../README.md)，安全边界见 [SECURITY](../SECURITY.md)。Core 不包含大模型，你所用 AI 工具的处理边界单独适用。
 
 开发验证：Python 3.12–3.14，`uv sync --project core --locked` 后运行 `core/.venv/bin/python -m unittest discover -s core/tests`（Windows 使用 `.venv/Scripts/python.exe`）。原题媒体集成测试要求先按 README 本地导入五份指定官方 PDF；公开包不携带这些图。部分旧证据对照测试还需要 Node.js。
 

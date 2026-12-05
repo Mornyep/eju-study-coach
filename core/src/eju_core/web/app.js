@@ -58,8 +58,8 @@ function render(keepInput=false){
   renderNextAvailability();
   renderGuidance();
   hidden('support-text',!!state.coaching);
-  text('answer-help',state.material.grading_mode==='choice'?`填写选项编号${state.material.choiceCount?'（1–'+state.material.choiceCount+'）':''}，把判断依据写在思路中。`:state.material.subjects?.includes('japanese_writing')?'记述由 Codex 按题目要求、主张与理由、结构和表达核对；这里不自动换算 EJU 分数。':'');
-  text('feedback',complete?(state.attempt?.result==='correct'?'答案对照通过。你的思路仍留给 Codex 核对。':state.attempt?.result==='incorrect'?'作答已保存。可以回到 Codex，一起检查最早出现分歧的步骤。':'作答已保存，等待 Codex 核对。'):paused?'已经暂停。下次可以从这里继续。':'');
+  text('answer-help',state.material.grading_mode==='choice'?`填写选项编号${state.material.choiceCount?'（1–'+state.material.choiceCount+'）':''}，把判断依据写在思路中。`:state.material.subjects?.includes('japanese_writing')?'记述由 教练 按题目要求、主张与理由、结构和表达核对；这里不自动换算 EJU 分数。':'');
+  text('feedback',complete?(state.attempt?.result==='correct'?'答案对照通过。你的思路仍留给 教练 核对。':state.attempt?.result==='incorrect'?'作答已保存。可以回到聊天，和教练一起检查最早出现分歧的步骤。':'作答已保存，等待 教练 核对。'):paused?'已经暂停。下次可以从这里继续。':'');
   if(!dirty)text('save-state',complete?'这次作答与思路已保存':'草稿已保存');
 }
 function updateControls(){
@@ -142,7 +142,7 @@ async function connect(recover=false){
     if(invalidatedStart){text(invalidatedStart==='start_review_practice'?'review-state':'next-state','上次选择已失效。已读取当前状态，请刷新后重新选择。');if(invalidatedStart==='start_review_practice')await reviewQueue();}
     if(preserved){
       $('answer-input').value=preserved.answer;$('reason-input').value=preserved.reason;$('guessed').checked=preserved.guessed;dirty=true;
-      if(oldTask!==state?.task?.id||state?.task?.status==='completed'){issue(new Error('任务已经变化。你的输入还保留在页面，请复制交给 Codex；未覆盖新任务。'));return;}
+      if(oldTask!==state?.task?.id||state?.task?.status==='completed'){issue(new Error('任务已经变化。你的输入还保留在页面，请复制交给教练；未覆盖新任务。'));return;}
       const saved={answer:state.task.answer,reason:state.task.reason,guessed:state.task.guessed};
       if(conflictingDraft&&JSON.stringify(saved)!==JSON.stringify(preserved)){
         blocked=true;hidden('draft-conflict',false);hidden('recover',true);
@@ -191,8 +191,8 @@ async function rawRecordList(reset=true){
 async function documents(){
   const r=await call('read_documents',{session_id:session});$('document-list').replaceChildren();
   for(const d of r.documents){const button=node('button','查看资料 · '+new Date(d.createdAt).toLocaleString(),'document-choice');button.onclick=()=>enqueue(()=>openDocument(d.id));$('document-list').append(button);}
-  if(!r.documents.length)$('document-list').append(node('p','还没有解析资料。把 PDF 或照片交给 Codex，让它保存原件并按需解析。'));
-  if(r.has_more)$('document-list').append(node('p','还有更多资料，可请 Codex 按资料名查找。'));
+  if(!r.documents.length)$('document-list').append(node('p','还没有解析资料。把 PDF 或照片交给 教练，让它保存原件并按需解析。'));
+  if(r.has_more)$('document-list').append(node('p','还有更多资料，可请 教练 按资料名查找。'));
 }
 async function openDocument(documentId,more=false){
   const r=await call('read_documents',{session_id:session,document_id:documentId,offset:more?docOffset:0,limit:20});
@@ -383,7 +383,7 @@ async function records(reset=true){
     if(review.invalid_reason)row.append(node('p','证据状态：'+review.invalid_reason));
     const details=node('details');details.append(node('summary','查看当时的回答与思路'));
     details.append(node('p','回答：'+(review.answer||'（空）')),node('p','思路：'+(review.reason||'（未填写）')));
-    if(review.text_truncated)details.append(node('p','此处显示摘要，完整内容可请 Codex 按作答记录 ID 读取。','muted'));
+    if(review.text_truncated)details.append(node('p','此处显示摘要，完整内容可请 教练 按作答记录 ID 读取。','muted'));
     details.append(node('small','作答记录 ID：'+review.attempt_id));row.append(details);
     const reflection=review.reflection, parts=node('div','','review-parts');parts.append(node('h3','本人复盘 · 自述'));
     if(reflection){parts.append(node('p',reflection.cause_label||causeLabels[reflection.cause]||reflection.cause),node('p',reflection.evidence));if(reflection.next_action)parts.append(node('p','下次准备：'+reflection.next_action));}
@@ -438,7 +438,7 @@ function renderCoachingContext(context){
   host.append(node('small','作答记录 ID：'+attempt.attempt_id));
   if(attempt.invalid_reason)host.append(node('p','证据状态：'+attempt.invalid_reason,'review-warning'));
   host.append(node('h3','这次回答与思路'),node('p','回答：'+(attempt.answer||'（空）')),node('p','思路：'+(attempt.reason||'（未填写）')));
-  if(attempt.text_truncated)host.append(node('p','较长内容仅显示摘要；完整记录可请 Codex 按作答 ID 读取。','muted'));
+  if(attempt.text_truncated)host.append(node('p','较长内容仅显示摘要；完整记录可请 教练 按作答 ID 读取。','muted'));
   const reflection=attempt.reflection, reason=attempt.reason_review;
   host.append(node('h3','本人复盘 · 自述'));
   host.append(node('p',reflection?[reflection.cause_label||causeLabels[reflection.cause]||reflection.cause,reflection.evidence,reflection.next_action?'下次准备：'+reflection.next_action:''].filter(Boolean).join('\n'):'尚未保存本人复盘。'));
@@ -559,7 +559,7 @@ function showWritingSource(c){
   clearWritingImages();
   text('writing-heading',c.title||'你的原稿');text('writing-source',c.kind==='official'?'官方原题 · 按完整题目要求修改':'原创辅助练习 · 不作为官方试题或官方评分');
   text('writing-prompt',c.prompt||c.stem||'');hidden('writing-editor',false);hidden('writing-unavailable',c.source_available!==false);
-  if(c.source_available===false)text('writing-unavailable','材料已不可用于继续修改，已保存的原稿与历史反馈仍保留。请先让 Codex 核对题目来源。');
+  if(c.source_available===false)text('writing-unavailable','材料已不可用于继续修改，已保存的原稿与历史反馈仍保留。请先让 教练 核对题目来源。');
   const link=$('writing-source-link');hidden('writing-source-link',true);link.removeAttribute('href');
   if(c.kind==='official'&&c.source_url){try{const u=new URL(c.source_url);if(u.protocol==='https:'&&u.hostname==='www.jasso.go.jp'){link.href=u.href;hidden('writing-source-link',false);}}catch{}}
 }
@@ -593,7 +593,7 @@ async function loadWritingImages(c){
 }
 function renderWritingFeedback(host,feedback,historical=false){
   host.replaceChildren();
-  if(!feedback){host.append(node('p',historical?'这版没有保存过反馈。':'这版尚无已保存的辅导反馈。可回到 Codex，请它先核对是否回答题目，再指出最多两处需要修改或澄清的地方。','muted'));return;}
+  if(!feedback){host.append(node('p',historical?'这版没有保存过反馈。':'这版尚无已保存的辅导反馈。可回到聊天，请教练先核对是否回答题目，再指出最多两处需要修改或澄清的地方。','muted'));return;}
   if(historical||feedback.stale||feedback.historical)host.append(node('p','历史反馈，仅针对当时那一版文字。','status'));
   const responses={answered:'已回应题目',partial:'部分回应题目',off_topic:'与题目要求有偏离',unclear:'还需要确认你的意思'};
   host.append(node('p','教练对题意的核对：'+(responses[feedback.task_response]||'等待核对')));

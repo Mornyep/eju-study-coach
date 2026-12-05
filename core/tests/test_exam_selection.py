@@ -42,7 +42,7 @@ class ExamSelectionTests(CoreCase):
         self.assertEqual(len(fresh), 7)
         for index, item in enumerate(fresh):
             self.save({"id": f"seen-{index}", "type": "exposure", "itemId": item["id"],
-                       "itemVersion": item["version"], "level": "stem", "source": "codex_report", "note": "shown in isolated test"})
+                       "itemVersion": item["version"], "level": "stem", "source": "coach_report", "note": "shown in isolated test"})
         result = self.core.get_task_candidates(self.sid, 10, "integrated", "supplement")
         self.assertTrue(result["no_candidate"])
         self.assertEqual(result["candidates"], [])

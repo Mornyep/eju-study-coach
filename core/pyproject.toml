@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "eju-learning-core"
 version = "1.0.0b11"
-description = "Local evidence and recovery tools for Codex-led EJU study"
+description = "Local evidence and recovery tools for coach-led EJU study"
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "fsrs==6.3.2",

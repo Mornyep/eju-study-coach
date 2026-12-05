@@ -308,7 +308,7 @@ class WritingLoopMixin:
                     title=(item.get("displayTitle") or item.get("title") or "日语记述")[:500], kind=item["kind"],
                     practice_label="原创辅助练习" if item["kind"] == "original" else "官方题写作练习",
                     images_required=bool(item.get("visualRequired") or item["kind"] == "official"))
-            self.insert_event(db, event, "native_codex")
+            self.insert_event(db, event, "native_agent")
             return self.finish_request(db, request_id, digest, draft_id=event["draft_id"], version_id=request_id,
                                        parent_version_id=base_version_id)
 
@@ -365,6 +365,6 @@ class WritingLoopMixin:
                 task_response=task_response, task_evidence_quote=task_evidence_quote, task_comment=task_comment,
                 issues=issues, base_feedback_id=base_feedback_id, source="tutor_feedback",
                 createdAt=stamp(), date=today(), sessionId=session_id)
-            self.insert_event(db, event, "native_codex")
+            self.insert_event(db, event, "native_agent")
             return self.finish_request(db, request_id, digest, draft_id=draft_id, feedback_id=request_id,
                                        source_version_id=source_version_id)

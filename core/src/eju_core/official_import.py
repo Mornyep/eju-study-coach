@@ -87,5 +87,5 @@ def import_pdf_bytes(data, catalog=None, media_root=None):
         finally:Path(name).unlink(missing_ok=True)
     return {'ok':True,'source_sha256':digest,'items_ready':[item['id'] for item in items],
             'pages_verified':len(output),'network_used':False,'original_modified':False,
-            'message':'已核对并接入完整原页。可以回到 Codex，请它重新读取可用题目。'}
+            'message':'已核对并接入完整原页。可以回到聊天，请教练重新读取可用题目。'}
 
