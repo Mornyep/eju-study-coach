@@ -29,6 +29,10 @@ class ConfigureTests(unittest.TestCase):
         self.assertTrue(Path(config['command']).is_file())
         self.assertTrue((entry/'.agents/skills/eju-study-coach/SKILL.md').is_file())
         self.assertTrue((entry/'.claude/skills/eju-study-coach/references/core-mode.md').is_file())
+        for root in ('.agents','.claude'):
+            skill=entry/root/'skills/eju-study-coach'
+            packs=json.loads(subprocess.check_output([sys.executable,str(skill/'scripts/eju_estimate.py'),'list'],text=True,encoding='utf-8'))
+            self.assertEqual([p['id'] for p in packs],['2026-2-ja-tokyo'])
         mcp=json.loads((entry/'.mcp.json').read_text(encoding='utf-8'))['mcpServers']['eju_core']
         self.assertEqual([mcp['command'],*mcp['args']],[config['command'],*config['args']])
         self.assertEqual((entry/'.gitignore').read_text().split(),['.codex/config.toml','.mcp.json'])

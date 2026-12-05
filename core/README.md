@@ -14,7 +14,7 @@ Schema 2；恢复只写新目录，保留原库。每库25000事件，单次JSON
 
 ## Beta5 持久讲解与复习
 
-MCP新增只读 read_review_queue/read_coaching_context 与写入 save_coaching_note。认证 HTTP 提供两只读及 start_review_practice；浏览器不能写辅导摘要。Coaching note 为追加事件，不新增数据库 schema，不参与旧证据或 FSRS 推导。参数和语义见[讲解协议](../eju-study-coach/references/coaching-review.md)。
+MCP新增只读 read_review_queue/read_coaching_context 与写入 save_coaching_note。认证 HTTP 提供两只读及 start_review_practice；浏览器不能写辅导摘要。Coaching note 为追加事件，不新增数据库 schema，不参与旧证据或 FSRS 推导。参数和语义见[讲解协议](../references/core-mode/coaching-review.md)。
 
 ## Beta6 官方题扩充与共用页证据
 
