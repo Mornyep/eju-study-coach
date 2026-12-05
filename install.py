@@ -98,8 +98,8 @@ def state_read(app):
 
 def copy_payload(app):
     # An interrupted copy can be completed only with byte-identical existing files.
-    names=('core','eju-study-coach-codex')
-    singles=('launch.py','install.py','requirements-lock.txt','INSTALL.md','import_official.py','README.md','SECURITY.md','PRIVACY.md','THIRD_PARTY_NOTICES.md','RELEASE_NOTES.md','LICENSE.txt','WINDOWS_VALIDATION.md')
+    names=('core','references','templates')
+    singles=('SKILL.md','launch.py','install.py','requirements-lock.txt','INSTALL.md','import_official.py','README.md','SECURITY.md','PRIVACY.md','THIRD_PARTY_NOTICES.md','RELEASE_NOTES.md','LICENSE.txt','WINDOWS_VALIDATION.md')
     rows=[p for name in names for p in (HERE/name).rglob('*') if p.is_file() and not any(x in ('.venv','__pycache__','.DS_Store') for x in p.parts) and p.suffix!='.pyc']
     rows += [HERE/name for name in singles if (HERE/name).is_file()]
     expected={p.relative_to(HERE) for p in rows}

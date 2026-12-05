@@ -28,7 +28,7 @@ def configure(workspace: Path, vault: Path, python: Path | None = None, *, docli
     python=Path(python).absolute() if python else HERE.parent/".venv"/("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if not python.is_file():
         raise CoreError("runtime_missing","请先运行随包 install.py；或用 --python 明确指定已配置的 Python 运行时。")
-    skill=HERE.parent/"eju-study-coach-codex"
+    skill=HERE.parent
     if not (skill/"SKILL.md").is_file():
         raise CoreError("skill_missing","缺少同包的 Codex 专用 Skill。")
     destination.parent.mkdir(parents=True,exist_ok=True)
@@ -51,12 +51,14 @@ def configure(workspace: Path, vault: Path, python: Path | None = None, *, docli
         command='#!/bin/sh\ncd -- "$(dirname -- "$0")" || exit 1\nexec '+shlex.quote(str(python))+' open_workbench.py\n'
         launcher=staging/"打开工作台.command";launcher.write_text(command,encoding="utf-8");launcher.chmod(0o700)
         (staging/"打开工作台.cmd").write_text('@echo off\nsetlocal DisableDelayedExpansion\npy -3 "%~dp0open_workbench.py"\npause\n',encoding="utf-8")
-        skill_dest=staging/".agents"/"skills"/"eju-study-coach-codex"
-        skill_dest.parent.mkdir(parents=True)
-        shutil.copytree(skill,skill_dest)
+        skill_dest=staging/".agents"/"skills"/"eju-study-coach"
+        skill_dest.mkdir(parents=True)
+        shutil.copy2(skill/"SKILL.md",skill_dest/"SKILL.md")
+        for part in ("references","templates"):
+            shutil.copytree(skill/part,skill_dest/part)
         instructions="""# EJU 学习入口
 
-这个项目用于学习，不用于开发。使用本项目的 eju-study-coach-codex Skill 和实际已连接的 eju_core 工具。
+这个项目用于学习，不用于开发。使用本项目的 eju-study-coach Skill 和实际已连接的 eju_core 工具。
 
 学习者说“开始”“继续”“今天只有五分钟”时，由 Codex 负责管理：先恢复本地状态，再决定一个合适任务。选科未知只问当前必要信息，不要求本人管理队列、整理数据库或复制记录。
 

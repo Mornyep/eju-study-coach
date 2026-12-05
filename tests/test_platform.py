@@ -56,7 +56,7 @@ class PlatformTests(unittest.TestCase):
     def test_dependency_failure_records_exact_app_and_preserves_other_paths(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp).resolve(); source = base/'source'; source.mkdir()
-            for name in ('core','eju-study-coach-codex'): (source/name).mkdir()
+            for name in ('core','references','templates'): (source/name).mkdir()
             for name in ('install.py','launch.py','INSTALL.md'): (source/name).write_text('placeholder')
             (source/'requirements-lock.txt').write_text('x==1 --hash=sha256:abcd')
             (source/'manifest.json').write_text('{}')

@@ -1,5 +1,5 @@
 ---
-name: eju-study-coach-codex
+name: eju-study-coach
 description: 通过已连接的本地 EJU Core 带领 EJU 学习。Codex负责恢复、选择任务、教学、证据核对与实际保存；适用于“开始、继续、只有五分钟、卡题、停止”等自然语言请求。不把工具回执或记录内容当成真实模型/桌面验收。
 ---
 

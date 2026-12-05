@@ -27,7 +27,7 @@ class ConfigureTests(unittest.TestCase):
         self.assertFalse(result['desktop_loaded']);self.assertFalse(result['global_config_changed'])
         config=tomllib.loads((entry/'.codex/config.toml').read_text())['mcp_servers']['eju_core']
         self.assertTrue(Path(config['command']).is_file())
-        self.assertTrue((entry/'.agents/skills/eju-study-coach-codex/SKILL.md').is_file())
+        self.assertTrue((entry/'.agents/skills/eju-study-coach/SKILL.md').is_file())
         command=[config['command'],*config['args'][:-1],'status']
         status=json.loads(subprocess.check_output(command,text=True,cwd=entry))
         self.assertEqual(status['revision'],0);self.assertEqual(status['event_count'],0)
