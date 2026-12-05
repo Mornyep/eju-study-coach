@@ -23,7 +23,7 @@ def setup_status(core):
         entry=groups.setdefault(key,{'source_sha256':key,'url':delivery['source_url'],'subject':item['subjects'][0], 'subjects':[], 'registered':0,'ready':0})
         entry['subjects']=sorted(set(entry['subjects'])|set(item['subjects']))
         entry['registered']+=1;entry['ready']+=int(question_media.ready(item))
-    return {'ok':True,'core_version':'1.0.0b11','vault_readable':True,'revision':revision,'sources':list(groups.values()),
+    return {'ok':True,'core_version':__import__('eju_core').__version__,'vault_readable':True,'revision':revision,'sources':list(groups.values()),
             'official_registered':sum(x['registered'] for x in groups.values()),
             'official_ready':sum(x['ready'] for x in groups.values()),'desktop_connection':'not_observed',
             'pdf_uploaded_to_cloud':False}

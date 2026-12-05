@@ -13,7 +13,7 @@ import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.0.0b11'
+VERSION = '1.2.0'
 
 
 def runtime_python(root, platform=None):
@@ -204,15 +204,15 @@ def install(app, vault, workspace, *, allow_network=False, wheelhouse=None, resu
 def wizard():
     if not sys.stdin.isatty():raise ValueError('The setup wizard requires a local interactive terminal.')
     base=Path.home()/'EJU-Study-Coach'
-    print('EJU 学习教练 Beta 11 · 本机安装向导\n需要 Python 3.12–3.14。不会下载 OCR 模型。')
+    print('EJU 学习教练 1.2.0 · 本机安装向导\n需要 Python 3.12–3.14。不会下载 OCR 模型。')
     mode=input('安装方式：1 新安装；2 重试中断的安装；3 从已完成的 Beta 安装复制升级 [1]：').strip() or '1'
     if mode not in ('1','2','3'):raise ValueError('请选择 1、2 或 3。')
     def path(prompt,default):return Path(input(prompt+' ['+str(default)+']：').strip() or default).expanduser().absolute()
-    app=path('新程序目录' if mode!='2' else '上次安装的程序目录',base/'app-1.0.0b11')
+    app=path('新程序目录' if mode!='2' else '上次安装的程序目录',base/'app-1.2.0')
     if mode=='2':
         prior=state_read(checked_path(app));vault=Path(prior['vault']);workspace=Path(prior['workspace']);upgrade=prior.get('upgrade_from')
     else:
-        vault=path('新的私人学习库目录',base/'private-vault-b11');workspace=path('新的学习项目目录',base/'学习项目 Beta 11')
+        vault=path('新的私人学习库目录',base/'private-vault-1.2');workspace=path('新的学习项目目录',base/'学习项目 1.2')
         upgrade=path('旧版本程序目录',base/'app-1.0.0b1') if mode=='3' else None
     print('依赖方式：1 从 PyPI 下载锁定依赖（联网）；2 使用本地 wheel 文件夹（离线）。')
     dependency=input('请选择 [2]：').strip() or '2'
@@ -232,7 +232,7 @@ def wizard():
 def main(argv=None):
     base = Path.home() / 'EJU-Study-Coach'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--app', type=Path, default=base / 'app-1.0.0b11')
+    parser.add_argument('--app', type=Path, default=base / 'app-1.2.0')
     parser.add_argument('--vault', type=Path, default=base / 'private-vault')
     parser.add_argument('--workspace', type=Path, default=base / '学习项目')
     parser.add_argument('--allow-network', action='store_true', help='Authorize downloading hash-locked dependencies from PyPI only; no OCR/models.')

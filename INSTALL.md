@@ -1,4 +1,6 @@
-# EJU 学习教练 Beta 1.0.0b11 安装
+# EJU 学习教练 1.2.0 安装（Core 模式）
+
+只用聊天模式不需要安装，见 [README](README.md)。下面是本地 Core 的安装。
 
 需要本机 Python 3.12、3.13 或 3.14（包含 venv/pip）。Mac 使用 `python3`，Windows 建议安装 Python 官方 Launcher 并使用 `py -3`。若默认命令选择了其他版本，请用正确版本的解释器运行安装程序。AI 工具（Codex、Claude Code 等）需要另行安装。Beta 不包含完整历年题库。公开包不分发官方题面图片；默认安装不下载题目。未导入本人合法持有的指定官方 PDF 时，官方题目仍待补齐。请按随包的本地官方 PDF 导入说明运行 `python3 /path/to/app/launch.py import-official /path/to/your-official.pdf`（Windows 用 `py -3`）；导入先校验指定 PDF 哈希，题库状态以实际 doctor/题目资源核验为准，安装成功不等于真题已可用。
 
@@ -17,16 +19,16 @@ python3 install.py --wheelhouse "/absolute/path/to/wheels"
 
 离线模式使用 `--no-index`。如果发行包缺少完整带哈希的锁文件，安装前即失败。Mac Docling 仅在另行安装完毕、模型齐全且明确通过 configure_workspace.py 的 `--docling` 开启时可用；本安装不配置它。Windows 核心无需 OCR。
 
-默认分别创建用户目录下 `EJU-Study-Coach/app-1.0.0b11`、`EJU-Study-Coach/private-vault`、`EJU-Study-Coach/学习项目`。也可分别传入 `--app`、`--vault`、`--workspace`；三个目标必须全新、互不嵌套，位于发行源目录之外，路径不能经过符号链接或 junction。可以包含空格、中文及一般 shell 特殊字符；换行/NUL 路径不支持。安装程序绝不接管已有目标。Windows 权限继承当前用户目录的 ACL；不会修改系统 ACL，请勿选择共享目录。
+默认分别创建用户目录下 `EJU-Study-Coach/app-1.2.0`、`EJU-Study-Coach/private-vault`、`EJU-Study-Coach/学习项目`。也可分别传入 `--app`、`--vault`、`--workspace`；三个目标必须全新、互不嵌套，位于发行源目录之外，路径不能经过符号链接或 junction。可以包含空格、中文及一般 shell 特殊字符；换行/NUL 路径不支持。安装程序绝不接管已有目标。Windows 权限继承当前用户目录的 ACL；不会修改系统 ACL，请勿选择共享目录。
 
 安装成功后，用你的 AI 工具将输出的学习项目目录作为项目打开，按它的正常流程加载项目 MCP 配置并开始新聊天，说“开始学习”。学习项目同时带有 Codex（`.codex/config.toml`、`.agents/skills`）和 Claude Code（`.mcp.json`、`.claude/skills`）两种配置。工作台可由 app 或学习项目中的“打开工作台.command”/“打开工作台.cmd”启动。Windows 学习项目启动器需要 `py`；app 启动器直接调用其私有 `.venv/Scripts/python.exe`。保持终端运行并打开显示的本机链接。配置生成成功不等于 AI 工具的会话已连接。
 
 检查安装与资料库：
 
 ```sh
-python3 "/path/to/app-1.0.0b11/launch.py" doctor
-python3 "/path/to/app-1.0.0b11/launch.py" status
-python3 "/path/to/app-1.0.0b11/launch.py" backup "/path/to/new-backup"
+python3 "/path/to/app-1.2.0/launch.py" doctor
+python3 "/path/to/app-1.2.0/launch.py" status
+python3 "/path/to/app-1.2.0/launch.py" backup "/path/to/new-backup"
 # Windows 可将 python3 换成 py -3。
 ```
 
@@ -78,4 +80,4 @@ python3 "/path/to/app/launch.py" restore-encrypted "/path/to/backup.ejubak" "/pa
 
 命令会在本机终端隐去口令输入；不支持把口令作为参数、环境变量或管道。生成时二次确认，恢复时错误口令/损坏文件不会建立恢复库。口令至少 12 个字符；遗失无法恢复。加密快照上限 128 MiB，超限时可使用普通备份并自行选择受保护介质。恢复后仍需用上面的 configure_workspace.py 创建新入口，恢复操作不会修改当前 installation.json。
 
-向导默认目录带 `b11` 后缀以便并存；纯命令行不传路径时仍使用顶部列出的默认私人库与学习项目，若已存在会拒绝并要求新路径。Windows 仍需实际设备验证 CMD、Launcher、ACL 和 PDF 渲染一致性。
+向导默认目录带版本后缀以便并存；纯命令行不传路径时仍使用顶部列出的默认私人库与学习项目，若已存在会拒绝并要求新路径。Windows 仍需实际设备验证 CMD、Launcher、ACL 和 PDF 渲染一致性。
