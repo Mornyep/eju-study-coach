@@ -1,3 +1,9 @@
+# 未发布（main 分支）
+
+- 新增每日提醒的接入：提醒规则 `references/proactive-reminders.md`，可直接贴的任务说明和四家常驻 agent（Claude Duet、OpenAI Dots、Meta Muse、Grok Bot）的接入说明在 `integrations/`。四份接入说明按公开资料写成，没有在这些产品里实际跑过。
+- 新增只读简报：Core 命令 `brief`（`launch.py brief`），和读学习状态文件的 `scripts/eju_today.py`。都不记录作答、曝光或提醒。
+- `launch.py` 补上 `export-record`。
+
 # 1.2.0
 
 把带本地 Core 的 1.0.0 Beta 11 和只靠聊天运行的 1.1.0 合成了一个 skill，并加入考后估分。

@@ -127,6 +127,44 @@ class PortableRecordMixin:
                            "writing_drafts": writing["draft_count"], "chat_records": len(chat_records)},
                 "instruction": "把 text 原样交给学习者保存；这不是保存回执，也不能代替 backup。"}
 
+    def daily_brief(self) -> dict:
+        """Bounded, read-only view for a reminder agent. Creates no session and writes nothing."""
+        from .store import today
+
+        with self.connection() as db:
+            db.execute("BEGIN")
+            rows = self._writing_rows(db)
+            revision, profile = self.meta(db, "revision"), self.meta(db, "profile")
+        events = [event for _, event in rows]
+        pending = [entry for entry in self._review_queue_entries(events, rows) if entry["status"] == "pending"]
+        plans = [e for e in events if e.get("type") == "plan"]
+        writing = self._writing_resume_summary(rows, 3)
+        waiting = [d for d in writing["drafts"] if d["state"] == "feedback_available"]
+        recall = self.recall_summary(events)
+        attempts = [e for e in events if e.get("type") == "attempt"]
+        next_action = _one_line(plans[-1].get("next_action"), 300) if plans and plans[-1].get("next_action") else None
+        if pending:
+            first = f"回看 {self._item_label(pending[0]['item_id'])} 的讲解，再做一道没见过的同类题"
+        elif waiting:
+            first = f"按反馈改一稿：{_one_line(waiting[0]['title'], 60)}"
+        elif next_action:
+            first = next_action
+        else:
+            first = None
+        return {"ok": True, "format": "eju-daily-brief", "local_date": today(), "revision": revision,
+                "exam": _one_line(profile.get("exam")) or None, "minutes": profile.get("minutes"),
+                "subjects": list(profile.get("subjects") or []),
+                "last_study_date": attempts[-1]["date"] if attempts else None,
+                "pending_reviews": {"count": len(pending),
+                                    "top": [{"item": self._item_label(e["item_id"]), "date": e["date"],
+                                             "why": "；".join(r["label"] for r in e["reasons"])} for e in pending[:3]]},
+                "writing_waiting_revision": [_one_line(d["title"], 60) for d in waiting],
+                "recall": {"cards": recall["card_count"], "open_trials": len(recall["open_trials"])},
+                "planned_next_action": next_action, "suggested_first_action": first,
+                "nothing_due": first is None,
+                "limits": ["只读：没有记录作答、曝光或提醒。", "提醒过不等于做过；作答只在学习会话里记录。",
+                           "回忆卡是否到期要在学习会话里用 read_recall_cards 看。"]}
+
     def import_portable_record(self, session_id: str, expected_revision: int, request_id: str, text: str) -> dict:
         from .store import identifier
 

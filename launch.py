@@ -15,7 +15,7 @@ def runtime_python(root=HERE, platform=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['workbench', 'doctor', 'status', 'serve', 'backup', 'export', 'restore', 'import-official', 'backup-encrypted', 'restore-encrypted'])
+    parser.add_argument('command', choices=['workbench', 'doctor', 'status', 'serve', 'backup', 'export', 'restore', 'import-official', 'backup-encrypted', 'restore-encrypted', 'export-record', 'brief'])
     parser.add_argument('destination', nargs='?')
     parser.add_argument('new_destination', nargs='?')
     args = parser.parse_args(argv)
@@ -34,7 +34,7 @@ def main(argv=None):
             command = [str(runtime_python(HERE)), str(HERE / 'core/run.py'), args.command, args.destination, args.new_destination]
         elif args.new_destination:
             parser.error('only restore accepts a second path')
-        elif args.command in ('backup', 'export', 'backup-encrypted'):
+        elif args.command in ('backup', 'export', 'backup-encrypted', 'export-record'):
             if not args.destination:
                 parser.error('backup/export requires a new destination path')
             command.append(args.destination)
